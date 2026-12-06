@@ -85,7 +85,7 @@ export default createRule('has-accessible-name', {
     type: 'problem',
     docs: {
       description:
-        'Require an accessible name on touchables and on elements with an interactive role, from a label prop or from text inside them (WCAG 4.1.2).',
+        'Require an accessible name on switches, sliders, touchables and on elements with an interactive role, from a label prop or from text inside them (WCAG 4.1.2).',
     },
     schema: optionsSchema(
       {
@@ -114,8 +114,9 @@ export default createRule('has-accessible-name', {
         const role = knownString(attributes, 'role') ?? knownString(attributes, 'accessibilityRole');
         // A custom component with a role names itself from its own props
         // (`<Chip role="checkbox" label="…" />`), so only React Native's components count.
+        const isControl = name === 'Switch' || name === 'Slider';
         const isInteractive =
-          (isTouchable(name, touchables) && role !== 'none' && role !== 'presentation') ||
+          ((isControl || isTouchable(name, touchables)) && role !== 'none' && role !== 'presentation') ||
           (role !== undefined && INTERACTIVE_ROLES.includes(role) && isHostComponent(name, touchables));
         if (!isInteractive) return;
         if (hasSpreadProps(attributes) || isHidden(attributes) || hasLabel(attributes)) return;

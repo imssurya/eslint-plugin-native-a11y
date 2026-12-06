@@ -8,6 +8,11 @@ const missing = (element: string): { messageId: string; data: { element: string 
 
 jsxTester.run('has-accessible-name', rule, {
   valid: [
+    '<Switch accessibilityLabel="Notifications" value={on} onValueChange={set} />',
+    '<Slider aria-label={volumeLabel} />',
+    '<Slider {...props} />',
+    '<Switch accessible={false} />',
+    '<VolumeSlider value={level} />',
     // Text inside gives the name.
     '<Pressable onPress={save}><Text>Save</Text></Pressable>',
     '<TouchableOpacity onPress={save}><View><Text>Save</Text></View></TouchableOpacity>',
@@ -45,6 +50,8 @@ jsxTester.run('has-accessible-name', rule, {
     },
   ],
   invalid: [
+    { code: '<Switch value={on} onValueChange={set} />', errors: [missing('Switch')] },
+    { code: '<Slider value={volume} />', errors: [missing('Slider')] },
     { code: '<Pressable onPress={close}><Ionicons name="close" /></Pressable>', errors: [missing('Pressable')] },
     { code: '<TouchableOpacity onPress={close}><CloseIcon /></TouchableOpacity>', errors: [missing('TouchableOpacity')] },
     { code: '<Pressable onPress={close} style={s.button} />', errors: [missing('Pressable')] },
@@ -71,7 +78,7 @@ jsxTester.run('has-accessible-name', rule, {
 });
 
 tsxTester.run('has-accessible-name (TSX)', rule, {
-  valid: ['<Pressable onPress={close} accessibilityLabel={"Close" as const}><CloseIcon /></Pressable>'],
+  valid: ['<Switch aria-label={label as string} />', '<Pressable onPress={close} accessibilityLabel={"Close" as const}><CloseIcon /></Pressable>'],
   invalid: [
     {
       code: 'const x = <Pressable onPress={(): void => close()}><CloseIcon size={24 as number} /></Pressable>;',

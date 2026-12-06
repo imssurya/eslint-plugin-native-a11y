@@ -96,7 +96,7 @@ What behaves differently:
 
 | Rule | What it checks | WCAG | |
 |---|---|---|---|
-| [has-accessible-name](docs/rules/has-accessible-name.md) | Touchables and interactive roles have a name (label or text) | 4.1.2 | ✅ 🆕 |
+| [has-accessible-name](docs/rules/has-accessible-name.md) | Switches, sliders, touchables and interactive roles have a name (label or text) | 4.1.2 | ✅ 🆕 |
 | [has-valid-aria-props](docs/rules/has-valid-aria-props.md) | `aria-*` props React Native supports, with the right value types | 4.1.2 | ✅ 🆕 |
 | [no-disabled-font-scaling](docs/rules/no-disabled-font-scaling.md) | No `allowFontScaling={false}`, no `maxFontSizeMultiplier` below 2 | 1.4.4 | ⚠️ 🆕 |
 | [no-test-id-as-label](docs/rules/no-test-id-as-label.md) | `testID` isn't reused as the spoken label | 2.4.6 | ✅ 🆕 |

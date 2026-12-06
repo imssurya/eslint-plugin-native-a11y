@@ -1,12 +1,14 @@
 # `native-a11y/has-accessible-name`
 
-Requires an accessible name on everything people press: touchables (`Pressable`, `Touchable*`) and elements with an interactive role (`button`, `link`, `switch`, `checkbox`, `tab`, …).
+Requires an accessible name on everything people press: touchables (`Pressable`, `Touchable*`), `Switch`, `Slider` and elements with an interactive role (`button`, `link`, `switch`, `checkbox`, `tab`, …).
 
 **Configs:** `recommended`, `strict`
 
 ## Why
 
 A button without a name is read as just "button". This is the most common accessibility bug in mobile apps: an icon-only close, back, menu or share button.
+
+A switch or slider needs a name even without an `onPress` handler. For example, use `<Switch accessibilityLabel="Notifications" value={enabled} onValueChange={setEnabled} />`.
 
 The name can come from `accessibilityLabel`, `aria-label`, `aria-labelledby` / `accessibilityLabelledBy`, text inside the element, or a labelled child (an image with `alt` or `accessibilityLabel`).
 
