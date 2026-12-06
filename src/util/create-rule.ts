@@ -51,6 +51,18 @@ export function stringListOption(options: readonly unknown[], key: string): stri
   return value.filter((item): item is string => typeof item === 'string');
 }
 
+/** Reads `key` from both `context.settings['native-a11y']` and `context.options[0]`. */
+export function componentListOption(
+  context: { options: readonly unknown[]; settings?: Record<string, unknown> },
+  key: string
+): string[] {
+  const shared = context.settings?.['native-a11y'];
+  const fromSettings =
+    typeof shared === 'object' && shared !== null ? stringListOption([shared], key) : [];
+  const fromOptions = stringListOption(context.options, key);
+  return [...new Set([...fromSettings, ...fromOptions])];
+}
+
 /** Reads `options[0][key]` as a number, or returns the fallback. */
 export function numberOption(options: readonly unknown[], key: string, fallback: number): number {
   const first = options[0];
