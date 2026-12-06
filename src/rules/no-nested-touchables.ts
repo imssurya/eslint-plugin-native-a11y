@@ -1,5 +1,5 @@
 import type * as JSX from 'estree-jsx';
-import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListOption } from '../util/create-rule';
+import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListConfig } from '../util/create-rule';
 import { isTouchable } from '../util/components';
 import { elementName, getProp, isJsxElement } from '../util/jsx';
 import { looseBoolean } from '../util/static-value';
@@ -32,7 +32,7 @@ export default createRule('no-nested-touchables', {
     },
   },
   create(context) {
-    const touchables = stringListOption(context.options, 'touchables');
+    const touchables = stringListConfig(context.options, context.settings, 'touchables');
     const isClickable = (opening: JSX.JSXOpeningElement): boolean => {
       const name = elementName(opening);
       return isTouchable(name, touchables) || name === 'Button';

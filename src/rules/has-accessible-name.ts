@@ -1,5 +1,5 @@
 import type * as JSX from 'estree-jsx';
-import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListOption } from '../util/create-rule';
+import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListConfig } from '../util/create-rule';
 import {
   DEFAULT_CONTAINER_COMPONENTS,
   DEFAULT_TEXT_COMPONENTS,
@@ -103,10 +103,10 @@ export default createRule('has-accessible-name', {
     },
   },
   create(context) {
-    const touchables = stringListOption(context.options, 'touchables');
+    const touchables = stringListConfig(context.options, context.settings, 'touchables');
     const options: NameOptions = {
-      textComponents: stringListOption(context.options, 'textComponents'),
-      iconComponents: stringListOption(context.options, 'iconComponents'),
+      textComponents: stringListConfig(context.options, context.settings, 'textComponents'),
+      iconComponents: stringListConfig(context.options, context.settings, 'iconComponents'),
     };
     return {
       JSXElement(node) {

@@ -53,6 +53,15 @@ jsxTester.run('has-accessible-name', rule, {
       code: '<Pressable onPress={go}><Typography>Go</Typography></Pressable>',
       options: [{ textComponents: ['Typography'] }],
     },
+    {
+      code: '<Pressable onPress={go}><SettingsTypography>Go</SettingsTypography></Pressable>',
+      settings: { 'native-a11y': { textComponents: ['SettingsTypography'] } },
+    },
+    {
+      code: '<Pressable onPress={go}><OptionTypography>Go</OptionTypography></Pressable>',
+      options: [{ textComponents: ['OptionTypography'] }],
+      settings: { 'native-a11y': { textComponents: ['SettingsTypography'] } },
+    },
   ],
   invalid: [
     { code: '<Switch value={on} onValueChange={set} />', errors: [missingControl('Switch')] },
@@ -75,8 +84,30 @@ jsxTester.run('has-accessible-name', rule, {
       errors: [missing('MyButton')],
     },
     {
+      code: '<SettingsButton onPress={close}><CloseIcon /></SettingsButton>',
+      settings: { 'native-a11y': { touchables: ['SettingsButton'] } },
+      errors: [missing('SettingsButton')],
+    },
+    {
+      code: '<OptionButton onPress={close}><CloseIcon /></OptionButton>',
+      options: [{ touchables: ['OptionButton'] }],
+      settings: { 'native-a11y': { touchables: ['SettingsButton'] } },
+      errors: [missing('OptionButton')],
+    },
+    {
       code: '<Pressable onPress={close}><Glyph name="x" /></Pressable>',
       options: [{ iconComponents: ['Glyph'] }],
+      errors: [missing('Pressable')],
+    },
+    {
+      code: '<Pressable onPress={close}><SettingsGlyph name="x" /></Pressable>',
+      settings: { 'native-a11y': { iconComponents: ['SettingsGlyph'] } },
+      errors: [missing('Pressable')],
+    },
+    {
+      code: '<Pressable onPress={close}><OptionGlyph name="x" /></Pressable>',
+      options: [{ iconComponents: ['OptionGlyph'] }],
+      settings: { 'native-a11y': { iconComponents: ['SettingsGlyph'] } },
       errors: [missing('Pressable')],
     },
   ],

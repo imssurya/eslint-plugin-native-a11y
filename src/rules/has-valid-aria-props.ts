@@ -1,4 +1,4 @@
-import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListOption } from '../util/create-rule';
+import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListConfig, stringListOption } from '../util/create-rule';
 import { ARIA_PROPS, isHostComponent } from '../util/components';
 import { attributeName, elementName } from '../util/jsx';
 import { attributeValue } from '../util/static-value';
@@ -27,7 +27,7 @@ export default createRule('has-valid-aria-props', {
   },
   create(context) {
     const allowed = stringListOption(context.options, 'allow');
-    const touchables = stringListOption(context.options, 'touchables');
+    const touchables = stringListConfig(context.options, context.settings, 'touchables');
     return {
       JSXOpeningElement(node) {
         const name = elementName(node);

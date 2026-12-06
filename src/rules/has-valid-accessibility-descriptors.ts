@@ -1,4 +1,4 @@
-import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListOption } from '../util/create-rule';
+import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListConfig } from '../util/create-rule';
 import { isTouchable } from '../util/components';
 import { isHiddenFromAssistiveTech } from '../util/hidden';
 import { elementName, hasAnyProp, hasSpreadProps } from '../util/jsx';
@@ -31,7 +31,7 @@ export default createRule('has-valid-accessibility-descriptors', {
     },
   },
   create(context) {
-    const touchables = stringListOption(context.options, 'touchables');
+    const touchables = stringListConfig(context.options, context.settings, 'touchables');
     return {
       JSXOpeningElement(node) {
         const name = elementName(node);
