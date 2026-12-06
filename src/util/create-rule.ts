@@ -51,6 +51,25 @@ export function stringListOption(options: readonly unknown[], key: string): stri
   return value.filter((item): item is string => typeof item === 'string');
 }
 
+/** Reads a component list from the project's `settings['native-a11y']`. */
+export function stringListSetting(settings: Rule.RuleContext['settings'], key: string): string[] {
+  if (typeof settings !== 'object' || settings === null) return [];
+  const nativeA11y: unknown = Reflect.get(settings, 'native-a11y');
+  if (typeof nativeA11y !== 'object' || nativeA11y === null) return [];
+  const value: unknown = Reflect.get(nativeA11y, key);
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is string => typeof item === 'string');
+}
+
+/** Merges project settings and rule options, keeping each component name once. */
+export function stringListConfig(
+  options: readonly unknown[],
+  settings: Rule.RuleContext['settings'],
+  key: string,
+): string[] {
+  return [...new Set([...stringListSetting(settings, key), ...stringListOption(options, key)])];
+}
+
 /** Reads `options[0][key]` as a number, or returns the fallback. */
 export function numberOption(options: readonly unknown[], key: string, fallback: number): number {
   const first = options[0];

@@ -12,7 +12,11 @@ export interface ValidPropRuleSpec {
     readonly values: readonly string[];
     readonly message: string;
     /** Only check the prop on these elements (by name and the rule's options). */
-    readonly appliesTo?: (elementName: string, options: readonly unknown[]) => boolean;
+    readonly appliesTo?: (
+    elementName: string,
+    options: readonly unknown[],
+    settings: Rule.RuleContext['settings'],
+  ) => boolean;
   }[];
   readonly deprecated?: boolean;
 }
@@ -52,7 +56,7 @@ export function createValidPropRule(spec: ValidPropRuleSpec): Rule.RuleModule {
           if (
             entry.appliesTo &&
             isJsxOpeningElement(parent) &&
-            !entry.appliesTo(elementName(parent), context.options)
+            !entry.appliesTo(elementName(parent), context.options, context.settings)
           ) {
             return;
           }
