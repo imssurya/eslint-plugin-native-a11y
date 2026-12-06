@@ -6,6 +6,7 @@ import hasValidAccessibilityActions from './has-valid-accessibility-actions';
 import hasValidAccessibilityComponentType from './has-valid-accessibility-component-type';
 import hasValidAccessibilityDescriptors from './has-valid-accessibility-descriptors';
 import hasValidAccessibilityIgnoresInvertColors from './has-valid-accessibility-ignores-invert-colors';
+import hasValidAccessibilityLanguage from './has-valid-accessibility-language';
 import hasValidAccessibilityLiveRegion from './has-valid-accessibility-live-region';
 import hasValidAccessibilityRole from './has-valid-accessibility-role';
 import hasValidAccessibilityState from './has-valid-accessibility-state';
@@ -26,6 +27,7 @@ export const rules = {
   'has-valid-accessibility-component-type': hasValidAccessibilityComponentType,
   'has-valid-accessibility-descriptors': hasValidAccessibilityDescriptors,
   'has-valid-accessibility-ignores-invert-colors': hasValidAccessibilityIgnoresInvertColors,
+  'has-valid-accessibility-language': hasValidAccessibilityLanguage,
   'has-valid-accessibility-live-region': hasValidAccessibilityLiveRegion,
   'has-valid-accessibility-role': hasValidAccessibilityRole,
   'has-valid-accessibility-state': hasValidAccessibilityState,

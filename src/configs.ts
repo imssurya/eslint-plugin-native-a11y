@@ -36,6 +36,7 @@ const RECOMMENDED: RuleSet = {
   'has-accessible-name': 'error',
   'has-valid-accessibility-actions': 'error',
   'has-valid-accessibility-descriptors': 'error',
+  'has-valid-accessibility-language': 'error',
   'has-valid-accessibility-live-region': 'error',
   'has-valid-accessibility-role': 'error',
   'has-valid-accessibility-state': 'error',

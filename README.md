@@ -100,6 +100,7 @@ What behaves differently:
 | [has-valid-aria-props](docs/rules/has-valid-aria-props.md) | `aria-*` props React Native supports, with the right value types | 4.1.2 | ✅ 🆕 |
 | [no-disabled-font-scaling](docs/rules/no-disabled-font-scaling.md) | No `allowFontScaling={false}`, no `maxFontSizeMultiplier` below 2 | 1.4.4 | ⚠️ 🆕 |
 | [no-test-id-as-label](docs/rules/no-test-id-as-label.md) | `testID` isn't reused as the spoken label | 2.4.6 | ✅ 🆕 |
+| [has-valid-accessibility-language](docs/rules/has-valid-accessibility-language.md) | `accessibilityLanguage` is a well-formed BCP 47 language tag | 3.1.2 | ✅ 🆕 |
 | [has-valid-accessibility-descriptors](docs/rules/has-valid-accessibility-descriptors.md) | Touchables and `TextInput` have a role, label or actions | 4.1.2 | ✅ |
 | [has-valid-accessibility-role](docs/rules/has-valid-accessibility-role.md) | `accessibilityRole` and `role` values exist | 4.1.2 | ✅ |
 | [has-valid-accessibility-state](docs/rules/has-valid-accessibility-state.md) | `accessibilityState` keys and values | 4.1.2 | ✅ |
