@@ -62,8 +62,20 @@ All options are lists of component names.
 - `textComponents`: components that render their children as text, like `Text` (for example `ThemedText`, `Typography`). Unknown components are already assumed to give a name; list a component here only if it wraps `Text` and you want an empty one reported.
 - `iconComponents`: extra components that never carry a name. Components named `*Icon` and the `@expo/vector-icons` sets are built in.
 
+These lists can also be configured once in `settings['native-a11y']`; rule options are merged with the project settings:
+
 ```js
-'native-a11y/has-accessible-name': ['error', { touchables: ['MyButton'], iconComponents: ['Glyph'] }]
+{
+  settings: {
+    'native-a11y': {
+      touchables: ['MyButton'],
+      textComponents: ['Typography'],
+      iconComponents: ['Glyph'],
+    },
+  },
+}
+
+'native-a11y/has-accessible-name': ['error', { touchables: ['RuleButton'], iconComponents: ['RuleIcon'] }]
 ```
 
 ## Compared with eslint-plugin-react-native-a11y

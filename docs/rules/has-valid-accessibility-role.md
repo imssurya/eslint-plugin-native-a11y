@@ -8,7 +8,7 @@ Checks `accessibilityRole` and `role` against the values React Native knows.
 
 An unknown role is ignored, so the element loses its role: a screen reader stops saying "button" or "heading". `accessibilityRole` and `role` take different lists: `accessibilityRole="header"` but `role="heading"`.
 
-`role` is only checked on React Native's own components (`View`, `Text`, `Pressable`, `Touchable*`, …) and on components listed in the `touchables` option. A custom component may use a `role` prop for something else, such as `<OrderStatusBadge role="buyer" />`.
+`role` is only checked on React Native's own components (`View`, `Text`, `Pressable`, `Touchable*`, …) and on components listed in `touchables` through rule options or `settings['native-a11y']`. A custom component may use a `role` prop for something else, such as `<OrderStatusBadge role="buyer" />`.
 
 **WCAG:** [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value) (Level A)
 
@@ -33,6 +33,16 @@ Correct:
 ## Options
 
 `touchables` (string[]): your own components that pass `role` through to React Native, so their `role` is checked too.
+
+You can also set `touchables` once in `settings['native-a11y']`; rule options are merged with project settings:
+
+```js
+{
+  settings: { 'native-a11y': { touchables: ['MyButton'] } },
+}
+
+'native-a11y/has-valid-accessibility-role': ['error', { touchables: ['RuleButton'] }]
+```
 
 ## Compared with eslint-plugin-react-native-a11y
 

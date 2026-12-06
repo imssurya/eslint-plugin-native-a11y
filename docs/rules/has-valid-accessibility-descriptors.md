@@ -40,8 +40,14 @@ Correct:
 
 `touchables` (string[]): extra components to treat like `Pressable` and the `Touchable*` components, for example your own `Button`.
 
+You can also set `touchables` once in `settings['native-a11y']`; rule options are merged with project settings:
+
 ```js
-'native-a11y/has-valid-accessibility-descriptors': ['error', { touchables: ['MyButton'] }]
+{
+  settings: { 'native-a11y': { touchables: ['MyButton'] } },
+}
+
+'native-a11y/has-valid-accessibility-descriptors': ['error', { touchables: ['RuleButton'] }]
 ```
 
 ## Compared with eslint-plugin-react-native-a11y

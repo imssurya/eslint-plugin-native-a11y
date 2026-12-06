@@ -115,10 +115,35 @@ What behaves differently:
 | [has-valid-accessibility-traits](docs/rules/has-valid-accessibility-traits.md) | The removed `accessibilityTraits` | – | 🗑️ |
 | [has-valid-accessibility-states](docs/rules/has-valid-accessibility-states.md) | The removed `accessibilityStates` | – | 🗑️ |
 
-Rules that take a `touchables` option (`has-accessible-name`, `has-valid-accessibility-descriptors`, `no-nested-touchables`, `has-accessibility-props`) accept your own button components:
+### Shared component settings
+
+Configure custom components once in `settings['native-a11y']`, instead of repeating them in every rule:
 
 ```js
-'native-a11y/has-accessible-name': ['error', { touchables: ['MyButton'] }]
+export default [{
+  settings: {
+    'native-a11y': {
+      touchables: ['MyButton'],
+      textComponents: ['Typography'],
+      iconComponents: ['Glyph'],
+    },
+  },
+  // ...plugin config
+}]
+```
+
+These settings are supported by rules that classify components:
+
+| Setting | Rules |
+|---|---|
+| `touchables` | `has-accessible-name`, `has-valid-accessibility-descriptors`, `has-valid-accessibility-role`, `has-valid-aria-props`, `no-nested-touchables`, `has-accessibility-props` |
+| `textComponents` | `has-accessible-name` |
+| `iconComponents` | `has-accessible-name` |
+
+Rule-level lists are merged with project settings, so they can both remain in use:
+
+```js
+'native-a11y/has-accessible-name': ['error', { touchables: ['RuleButton'] }]
 ```
 
 ## Compatibility
