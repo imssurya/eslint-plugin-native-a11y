@@ -100,6 +100,7 @@ What behaves differently:
 | [has-valid-aria-props](docs/rules/has-valid-aria-props.md) | `aria-*` props React Native supports, with the right value types | 4.1.2 | ✅ 🆕 |
 | [no-disabled-font-scaling](docs/rules/no-disabled-font-scaling.md) | No `allowFontScaling={false}`, no `maxFontSizeMultiplier` below 2 | 1.4.4 | ⚠️ 🆕 |
 | [no-test-id-as-label](docs/rules/no-test-id-as-label.md) | `testID` isn't reused as the spoken label | 2.4.6 | ✅ 🆕 |
+| [label-in-name](docs/rules/label-in-name.md) | `accessibilityLabel` includes the visible `Text` | 2.5.3 | 🔒 🆕 |
 | [no-hint-repeats-label](docs/rules/no-hint-repeats-label.md) | `accessibilityHint` doesn't repeat the label | 2.4.6 | ✅ 🆕 |
 | [text-input-has-label](docs/rules/text-input-has-label.md) | `TextInput` has a label, not just a placeholder | 3.3.2, 4.1.2 | 🆕 |
 | [has-valid-accessibility-language](docs/rules/has-valid-accessibility-language.md) | `accessibilityLanguage` is a well-formed BCP 47 language tag | 3.1.2 | ✅ 🆕 |

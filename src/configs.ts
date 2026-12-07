@@ -57,6 +57,7 @@ const STRICT: RuleSet = {
   'has-valid-accessibility-ignores-invert-colors': 'error',
   'has-valid-accessibility-states': 'error',
   'has-valid-accessibility-traits': 'error',
+  'label-in-name': 'error',
   'no-disabled-font-scaling': 'error',
   'text-input-has-label': 'error',
 };
