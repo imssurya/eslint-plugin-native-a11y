@@ -13,6 +13,8 @@ jsxTester.run('has-valid-aria-props', rule, {
     { code: '<View aria-describedby="hint" />', options: [{ allow: ['aria-describedby'] }] },
     // A shared design-system component may use aria-describedby on the web.
     '<DesignButton aria-describedby="hint" />',
+    { code: '<View aria-describedby="hint" />', filename: 'Button.web.tsx' },
+    { code: '<Pressable aria-pressed={true} />', filename: 'Button.web.js' },
   ],
   invalid: [
     {
@@ -48,6 +50,11 @@ jsxTester.run('has-valid-aria-props', rule, {
     {
       code: '<View aria-label="" />',
       errors: [{ messageId: 'emptyString', data: { prop: 'aria-label' } }],
+    },
+    {
+      code: '<View aria-hidden="true" />',
+      filename: 'Button.web.tsx',
+      errors: [{ messageId: 'notBoolean', data: { prop: 'aria-hidden' } }],
     },
   ],
 });

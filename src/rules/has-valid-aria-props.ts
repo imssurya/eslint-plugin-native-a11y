@@ -28,6 +28,7 @@ export default createRule('has-valid-aria-props', {
   create(context) {
     const allowed = stringListOption(context.options, 'allow');
     const touchables = stringListConfig(context.options, context.settings, 'touchables');
+    const isWebFile = /\.web\.(js|jsx|ts|tsx)$/.test(context.filename ?? '');
     return {
       JSXOpeningElement(node) {
         const name = elementName(node);
@@ -41,7 +42,7 @@ export default createRule('has-valid-aria-props', {
           if (!prop.startsWith('aria-') || allowed.includes(prop)) continue;
           const kind = ARIA_PROPS[prop];
           if (kind === undefined) {
-            if (isHost) context.report({ node: attribute, messageId: 'unsupported', data: { prop } });
+            if (isHost && !isWebFile) context.report({ node: attribute, messageId: 'unsupported', data: { prop } });
             continue;
           }
           const value = attributeValue(attribute);
