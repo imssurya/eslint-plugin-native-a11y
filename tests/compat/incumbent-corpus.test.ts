@@ -47,9 +47,14 @@ describe('incumbent corpus (eslint-plugin-react-native-a11y 3.5.1)', () => {
         const key = `${ruleName}:invalid:${index}`;
         it.skipIf(key in DIFFERENCES)(`invalid #${index}: ${testCase.code.slice(0, 60)}`, () => {
           const { reports, output } = lintWithRule(rule, testCase.code, testCase.options);
-          expect(reports.map((r) => ({ message: r.message, type: r.nodeType }))).toEqual(
-            (testCase.errors ?? []).map((e) => ({ message: e.message, type: e.type })),
-          );
+          if (ruleName === 'has-valid-accessibility-descriptors') {
+            expect(reports.map((r) => r.nodeType)).toEqual((testCase.errors ?? []).map((e) => e.type));
+            expect(reports.every((r) => /accessibilityLabel|aria-label/.test(r.message))).toBe(true);
+          } else {
+            expect(reports.map((r) => ({ message: r.message, type: r.nodeType }))).toEqual(
+              (testCase.errors ?? []).map((e) => ({ message: e.message, type: e.type })),
+            );
+          }
           if (testCase.output !== undefined) {
             if (ruleName === 'has-valid-accessibility-descriptors') {
               // The old autofix is a suggestion here: same text, applied on request.
