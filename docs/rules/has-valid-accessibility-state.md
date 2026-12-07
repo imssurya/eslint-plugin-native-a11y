@@ -34,3 +34,4 @@ None.
 ## Compared with eslint-plugin-react-native-a11y
 
 - Checks each literal value even when other values in the object are dynamic. The old rule skipped the whole object when any value was not a literal.
+- Offers a suggestion to replace `"true"` and `"false"` string values with the corresponding boolean literal.

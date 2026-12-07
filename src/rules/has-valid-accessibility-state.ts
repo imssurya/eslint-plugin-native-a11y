@@ -7,6 +7,7 @@ const VALID_KEYS = ['disabled', 'selected', 'checked', 'busy', 'expanded'];
 export default createRule('has-valid-accessibility-state', {
   meta: {
     type: 'problem',
+    hasSuggestions: true,
     docs: {
       description:
         'Enforce that `accessibilityState` is an object with known keys: `disabled`, `selected`, `busy` and `expanded` take booleans, `checked` takes a boolean or "mixed".',
@@ -17,6 +18,7 @@ export default createRule('has-valid-accessibility-state', {
       invalidKey: 'accessibilityState object: "{{key}}" is not a valid key',
       checkedValue: `accessibilityState object: "checked" value is not either a boolean or 'mixed'`,
       notBoolean: 'accessibilityState object: "{{key}}" value is not a boolean',
+      replaceWithBoolean: 'Replace "{{value}}" with {{replacement}}',
     },
   },
   create(context) {
@@ -42,15 +44,30 @@ export default createRule('has-valid-accessibility-state', {
             continue;
           }
           // Only literal values are checked; `{ disabled: isBusy }` is left alone.
-          if (unwrap(entry.valueNode).type !== 'Literal' || !entry.value.known) continue;
+          const valueNode = unwrap(entry.valueNode);
+          if (valueNode.type !== 'Literal' || !entry.value.known) continue;
           const state = entry.value.value;
-          if (entry.key === 'checked') {
-            if (typeof state !== 'boolean' && state !== 'mixed') {
-              context.report({ node, messageId: 'checkedValue' });
-            }
-          } else if (typeof state !== 'boolean') {
-            context.report({ node, messageId: 'notBoolean', data: { key: entry.key } });
-          }
+          const messageId = entry.key === 'checked' ? 'checkedValue' : 'notBoolean';
+          const invalid =
+            entry.key === 'checked'
+              ? typeof state !== 'boolean' && state !== 'mixed'
+              : typeof state !== 'boolean';
+          if (!invalid) continue;
+          context.report({
+            node,
+            messageId,
+            ...(entry.key === 'checked' ? {} : { data: { key: entry.key } }),
+            suggest:
+              state === 'true' || state === 'false'
+                ? [
+                    {
+                      messageId: 'replaceWithBoolean',
+                      data: { value: state, replacement: state },
+                      fix: (fixer) => fixer.replaceText(valueNode, state),
+                    },
+                  ]
+                : [],
+          });
         }
       },
     };
