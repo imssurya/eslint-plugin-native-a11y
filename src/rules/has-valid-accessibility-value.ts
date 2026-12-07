@@ -18,6 +18,8 @@ export default createRule('has-valid-accessibility-value', {
       textNotString: 'accessibilityValue text value must be a string',
       missingKey: 'accessibilityValue object is missing {{key}} value',
       notNumber: 'accessibilityValue {{key}} value must be an integer',
+      minGreaterThanMax: 'accessibilityValue min ({{min}}) must not be greater than max ({{max}})',
+      nowOutOfRange: 'accessibilityValue now ({{now}}) must be between min ({{min}}) and max ({{max}})',
     },
   },
   create(context) {
@@ -54,9 +56,35 @@ export default createRule('has-valid-accessibility-value', {
             if (!keys.includes(key)) context.report({ node, messageId: 'missingKey', data: { key } });
           }
         }
+        const numbers: Partial<Record<'min' | 'max' | 'now', number>> = {};
         for (const entry of entries) {
-          if (isLiteral(entry) && entry.value.known && typeof entry.value.value !== 'number') {
+          if (!isLiteral(entry) || !entry.value.known) continue;
+          if (typeof entry.value.value !== 'number') {
             context.report({ node, messageId: 'notNumber', data: { key: entry.key } });
+          } else if (entry.key === 'min' || entry.key === 'max' || entry.key === 'now') {
+            numbers[entry.key] = entry.value.value;
+          }
+        }
+        if (numbers.min !== undefined && numbers.max !== undefined) {
+          if (numbers.min > numbers.max) {
+            context.report({
+              node,
+              messageId: 'minGreaterThanMax',
+              data: { min: String(numbers.min), max: String(numbers.max) },
+            });
+          } else if (
+            numbers.now !== undefined &&
+            (numbers.now < numbers.min || numbers.now > numbers.max)
+          ) {
+            context.report({
+              node,
+              messageId: 'nowOutOfRange',
+              data: {
+                now: String(numbers.now),
+                min: String(numbers.min),
+                max: String(numbers.max),
+              },
+            });
           }
         }
       },

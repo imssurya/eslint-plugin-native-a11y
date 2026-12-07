@@ -34,3 +34,4 @@ None.
 ## Compared with eslint-plugin-react-native-a11y
 
 - Objects with a spread (`{ ...range, now }`) no longer report missing keys.
+- Reports when known numeric `min` is greater than `max`, or when `now` falls outside `min`–`max`.
