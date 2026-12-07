@@ -77,26 +77,21 @@ export default createRule('has-valid-accessibility-value', {
             numeric.set(entry.key, entry.value.value);
           }
         }
-        if (
-          numeric.has('min') &&
-          numeric.has('max') &&
-          (numeric.get('min') as number) > (numeric.get('max') as number)
-        ) {
+        const min = numeric.get('min');
+        const max = numeric.get('max');
+        const now = numeric.get('now');
+        if (min !== undefined && max !== undefined && min > max) {
+          // A backwards range is a single configuration mistake; the `now`
+          // checks mean nothing once the range is reversed, so report only
+          // the range error.
           context.report({ node, messageId: 'minAboveMax' });
-        }
-        if (
-          numeric.has('min') &&
-          numeric.has('now') &&
-          (numeric.get('now') as number) < (numeric.get('min') as number)
-        ) {
-          context.report({ node, messageId: 'nowBelowMin' });
-        }
-        if (
-          numeric.has('max') &&
-          numeric.has('now') &&
-          (numeric.get('now') as number) > (numeric.get('max') as number)
-        ) {
-          context.report({ node, messageId: 'nowAboveMax' });
+        } else {
+          if (min !== undefined && now !== undefined && now < min) {
+            context.report({ node, messageId: 'nowBelowMin' });
+          }
+          if (max !== undefined && now !== undefined && now > max) {
+            context.report({ node, messageId: 'nowAboveMax' });
+          }
         }
       },
     };

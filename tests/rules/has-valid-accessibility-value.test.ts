@@ -11,7 +11,7 @@ jsxTester.run('has-valid-accessibility-value', rule, {
     '<Slider accessibilityValue={{ min: 0, max: 100, now }} />',
     '<Slider accessibilityValue={{ min, max, now: current }} />',
     '<Slider accessibilityValue={{ ...range, now: 50 }} />',
-    // A negative `now` outside a spread-less range still has known keys only.
+    // A negative `now` on the boundary of a spread-less range still has known keys only.
     '<Slider accessibilityValue={{ min: -10, max: 10, now: -10 }} />',
   ],
   invalid: [
@@ -25,11 +25,11 @@ jsxTester.run('has-valid-accessibility-value', rule, {
     },
     {
       code: '<Slider accessibilityValue={{ min: 20, max: 10, now: 15 }} />',
-      errors: [{ messageId: 'minAboveMax' }, { messageId: 'nowBelowMin' }, { messageId: 'nowAboveMax' }],
+      errors: [{ messageId: 'minAboveMax' }],
     },
     {
       code: '<Slider accessibilityValue={{ min: 20, max: 10, now: 5 }} />',
-      errors: [{ messageId: 'minAboveMax' }, { messageId: 'nowBelowMin' }],
+      errors: [{ messageId: 'minAboveMax' }],
     },
   ],
 });
