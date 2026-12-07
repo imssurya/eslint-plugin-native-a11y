@@ -13,6 +13,7 @@ jsxTester.run('text-input-has-label', rule, {
     '<TextInput accessibilityLabel={`${field} address`} />',
     // A spread may carry the label.
     '<TextInput {...props} placeholder="Email" />',
+    "import { TextInput } from 'react-native-paper';\nconst f = () => <TextInput label=\"Email\" />;",
     '<TextInput {...field} />',
     // Hidden from screen readers on both platforms.
     '<TextInput aria-hidden placeholder="Email" />',
@@ -96,6 +97,21 @@ tsxTester.run('text-input-has-label (TSX)', rule, {
     {
       code: 'const f = () => <TextInput accessibilityLabel={"" as string} />;',
       errors: [{ messageId: 'emptyLabel', data: { prop: 'accessibilityLabel' } }],
+    },
+    {
+      code: "import { TextInput as Input } from 'react-native';\nconst f = () => <Input placeholder=\"Email\" />;",
+      errors: [
+        {
+          messageId: 'placeholderOnly',
+          suggestions: [
+            {
+              messageId: 'useLabel',
+              output:
+                "import { TextInput as Input } from 'react-native';\nconst f = () => <Input accessibilityLabel=\"Email\" placeholder=\"Email\" />;",
+            },
+          ],
+        },
+      ],
     },
   ],
 });

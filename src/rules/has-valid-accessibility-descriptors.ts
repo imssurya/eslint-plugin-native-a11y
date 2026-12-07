@@ -2,6 +2,7 @@ import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListConfig } from 
 import { isTouchable } from '../util/components';
 import { isHiddenFromAssistiveTech } from '../util/hidden';
 import { elementName, hasAnyProp, hasSpreadProps } from '../util/jsx';
+import { createReactNativeImportTracker } from '../util/react-native-imports';
 
 const DESCRIPTOR_PROPS = [
   'role',
@@ -32,11 +33,13 @@ export default createRule('has-valid-accessibility-descriptors', {
   },
   create(context) {
     const touchables = stringListConfig(context.options, context.settings, 'touchables');
+    const textInput = createReactNativeImportTracker('TextInput');
     return {
+      ImportDeclaration: textInput.visitImport,
       JSXOpeningElement(node) {
         const name = elementName(node);
         const touchable = isTouchable(name, touchables);
-        if (!touchable && name !== 'TextInput') return;
+        if (!touchable && !textInput.matches(name)) return;
         if (hasAnyProp(node.attributes, DESCRIPTOR_PROPS) || hasSpreadProps(node.attributes)) return;
         // Hidden from screen readers on both platforms: nothing to describe.
         if (isHiddenFromAssistiveTech(node.attributes)) return;
