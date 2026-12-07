@@ -18,6 +18,9 @@ export default createRule('has-valid-accessibility-value', {
       textNotString: 'accessibilityValue text value must be a string',
       missingKey: 'accessibilityValue object is missing {{key}} value',
       notNumber: 'accessibilityValue {{key}} value must be an integer',
+      minAboveMax: 'accessibilityValue min value must not be greater than max',
+      nowBelowMin: 'accessibilityValue now value must not be below min',
+      nowAboveMax: 'accessibilityValue now value must not be above max',
     },
   },
   create(context) {
@@ -58,6 +61,42 @@ export default createRule('has-valid-accessibility-value', {
           if (isLiteral(entry) && entry.value.known && typeof entry.value.value !== 'number') {
             context.report({ node, messageId: 'notNumber', data: { key: entry.key } });
           }
+        }
+        // Range values only mean something together: `now: 20` with `max: 10`
+        // makes a screen reader announce a slider at 200%. Only compare values
+        // that are statically known numbers, so identifiers and calls never
+        // give a false positive.
+        const numeric = new Map<string, number>();
+        for (const entry of entries) {
+          if (
+            RANGE_KEYS.includes(entry.key) &&
+            isLiteral(entry) &&
+            entry.value.known &&
+            typeof entry.value.value === 'number'
+          ) {
+            numeric.set(entry.key, entry.value.value);
+          }
+        }
+        if (
+          numeric.has('min') &&
+          numeric.has('max') &&
+          (numeric.get('min') as number) > (numeric.get('max') as number)
+        ) {
+          context.report({ node, messageId: 'minAboveMax' });
+        }
+        if (
+          numeric.has('min') &&
+          numeric.has('now') &&
+          (numeric.get('now') as number) < (numeric.get('min') as number)
+        ) {
+          context.report({ node, messageId: 'nowBelowMin' });
+        }
+        if (
+          numeric.has('max') &&
+          numeric.has('now') &&
+          (numeric.get('now') as number) > (numeric.get('max') as number)
+        ) {
+          context.report({ node, messageId: 'nowAboveMax' });
         }
       },
     };
