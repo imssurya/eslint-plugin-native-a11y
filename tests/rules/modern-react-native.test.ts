@@ -19,6 +19,10 @@ jsxTester.run('has-valid-accessibility-role: role prop and RN 0.88 roles', role,
     '<View role={dynamicRole} />',
     // A custom component's own `role` prop (found in a real app: buyer or seller).
     '<OrderStatusBadge status={status} role="buyer" />',
+    {
+      code: '<SettingsBadge role="buyer" />',
+      settings: { 'native-a11y': { touchables: ['SettingsButton'] } },
+    },
   ],
   invalid: [
     { code: '<View role="clickable" />', errors: [{ messageId: 'invalid1' }] },
@@ -28,6 +32,16 @@ jsxTester.run('has-valid-accessibility-role: role prop and RN 0.88 roles', role,
     {
       code: '<MyButton role="clickable" />',
       options: [{ touchables: ['MyButton'] }],
+      errors: [{ messageId: 'invalid1' }],
+    },
+    {
+      code: '<SettingsButton role="clickable" />',
+      settings: { 'native-a11y': { touchables: ['SettingsButton'] } },
+      errors: [{ messageId: 'invalid1' }],
+    },
+    {
+      code: '<><View role="clickable" /><SettingsBadge role="buyer" /></>',
+      settings: { 'native-a11y': { touchables: 'MyButton' } },
       errors: [{ messageId: 'invalid1' }],
     },
   ],

@@ -13,10 +13,10 @@ export interface ValidPropRuleSpec {
     readonly message: string;
     /** Only check the prop on these elements (by name and the rule's options). */
     readonly appliesTo?: (
-    elementName: string,
-    options: readonly unknown[],
-    settings: Rule.RuleContext['settings'],
-  ) => boolean;
+      elementName: string,
+      options: readonly unknown[],
+      settings: Rule.RuleContext['settings'],
+    ) => boolean;
   }[];
   readonly deprecated?: boolean;
 }
