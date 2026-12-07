@@ -24,8 +24,10 @@ export default createRule('has-valid-accessibility-descriptors', {
     },
     schema: optionsSchema({ touchables: STRING_LIST_SCHEMA }, { allowUnknown: true }),
     messages: {
-      missingDescriptors:
-        'Missing a11y props. Expected one of: accessibilityRole OR role OR BOTH accessibilityLabel + accessibilityHint OR BOTH accessibilityActions + onAccessibilityAction',
+      missingTouchableDescriptors:
+        'Touchables need a role or label for screen readers. Add one of: accessibilityRole, role, accessibilityLabel, aria-label, aria-labelledby, accessibilityLabelledBy, accessibilityActions, or accessible.',
+      missingInputDescriptors:
+        'TextInput needs a label or role for screen readers. Add one of: accessibilityLabel, aria-label, aria-labelledby, accessibilityLabelledBy, accessibilityRole, role, accessibilityActions, or accessible.',
       addButtonRole: 'Add accessibilityRole="button".',
       addInputLabel: 'Add an accessibilityLabel (then replace the placeholder text).',
     },
@@ -43,7 +45,7 @@ export default createRule('has-valid-accessibility-descriptors', {
         const tagEnd = node.name.range?.[1];
         context.report({
           node,
-          messageId: 'missingDescriptors',
+          messageId: touchable ? 'missingTouchableDescriptors' : 'missingInputDescriptors',
           // A suggestion, not an autofix: a role or label added blindly by `--fix`
           // would silence this rule without making the element accessible.
           suggest:

@@ -6,7 +6,7 @@ Requires touchables and `TextInput` to describe themselves to assistive technolo
 
 ## Why
 
-Without a role or a label, a screen reader can't say what a control is. Elements with spread props are skipped, because the props may come from the spread.
+Without a role or a label, a screen reader can't say what a control is. Touchables and `TextInput` each report a tailored message listing every accepted prop (`accessibilityRole`, `role`, `accessibilityLabel`, `aria-label`, `aria-labelledby`, `accessibilityLabelledBy`, `accessibilityActions`, or `accessible`), so no extra `accessibilityHint` is requested. Elements with spread props are skipped, because the props may come from the spread.
 
 Elements hidden from screen readers on both platforms are skipped: `aria-hidden={true}`, or `accessibilityElementsHidden` (iOS) together with `importantForAccessibility="no-hide-descendants"` (Android).
 
