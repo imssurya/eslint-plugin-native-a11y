@@ -18,6 +18,9 @@ export default createRule('has-valid-accessibility-value', {
       textNotString: 'accessibilityValue text value must be a string',
       missingKey: 'accessibilityValue object is missing {{key}} value',
       notNumber: 'accessibilityValue {{key}} value must be an integer',
+      minAboveMax: 'accessibilityValue min value must not be greater than max',
+      nowBelowMin: 'accessibilityValue now value must not be below min',
+      nowAboveMax: 'accessibilityValue now value must not be above max',
     },
   },
   createOnce(context) {
@@ -57,6 +60,37 @@ export default createRule('has-valid-accessibility-value', {
         for (const entry of entries) {
           if (isLiteral(entry) && entry.value.known && typeof entry.value.value !== 'number') {
             context.report({ node, messageId: 'notNumber', data: { key: entry.key } });
+          }
+        }
+        // Range values only mean something together: `now: 20` with `max: 10`
+        // makes a screen reader announce a slider at 200%. Only compare values
+        // that are statically known numbers, so identifiers and calls never
+        // give a false positive.
+        const numeric = new Map<string, number>();
+        for (const entry of entries) {
+          if (
+            RANGE_KEYS.includes(entry.key) &&
+            isLiteral(entry) &&
+            entry.value.known &&
+            typeof entry.value.value === 'number'
+          ) {
+            numeric.set(entry.key, entry.value.value);
+          }
+        }
+        const min = numeric.get('min');
+        const max = numeric.get('max');
+        const now = numeric.get('now');
+        if (min !== undefined && max !== undefined && min > max) {
+          // A backwards range is a single configuration mistake; the `now`
+          // checks mean nothing once the range is reversed, so report only
+          // the range error.
+          context.report({ node, messageId: 'minAboveMax' });
+        } else {
+          if (min !== undefined && now !== undefined && now < min) {
+            context.report({ node, messageId: 'nowBelowMin' });
+          }
+          if (max !== undefined && now !== undefined && now > max) {
+            context.report({ node, messageId: 'nowAboveMax' });
           }
         }
       },
