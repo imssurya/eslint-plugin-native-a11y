@@ -27,17 +27,86 @@ jsxTester.run('has-valid-aria-props', rule, {
     },
     {
       code: '<View aria-hidden="true" />',
-      errors: [{ messageId: 'notBoolean', data: { prop: 'aria-hidden' } }],
+      errors: [
+        {
+          messageId: 'notBoolean',
+          data: { prop: 'aria-hidden' },
+          suggestions: [
+            {
+              messageId: 'fixBoolean',
+              data: { prop: 'aria-hidden', bool: 'true' },
+              output: '<View aria-hidden={true} />',
+            },
+          ],
+        },
+      ],
     },
     {
       code: '<DesignButton aria-hidden="true" />',
-      errors: [{ messageId: 'notBoolean', data: { prop: 'aria-hidden' } }],
+      errors: [
+        {
+          messageId: 'notBoolean',
+          data: { prop: 'aria-hidden' },
+          suggestions: [
+            {
+              messageId: 'fixBoolean',
+              data: { prop: 'aria-hidden', bool: 'true' },
+              output: '<DesignButton aria-hidden={true} />',
+            },
+          ],
+        },
+      ],
     },
     {
       code: '<View aria-disabled={1} />',
       errors: [{ messageId: 'notBoolean', data: { prop: 'aria-disabled' } }],
     },
-    { code: '<View aria-checked="true" />', errors: [{ messageId: 'notChecked' }] },
+    {
+      code: '<View aria-disabled="true" />',
+      errors: [
+        {
+          messageId: 'notBoolean',
+          data: { prop: 'aria-disabled' },
+          suggestions: [
+            {
+              messageId: 'fixBoolean',
+              data: { prop: 'aria-disabled', bool: 'true' },
+              output: '<View aria-disabled={true} />',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      code: '<View aria-checked="true" />',
+      errors: [
+        {
+          messageId: 'notChecked',
+          suggestions: [
+            {
+              messageId: 'fixBoolean',
+              data: { prop: 'aria-checked', bool: 'true' },
+              output: '<View aria-checked={true} />',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      code: '<View aria-checked="false" />',
+      errors: [
+        {
+          messageId: 'notChecked',
+          suggestions: [
+            {
+              messageId: 'fixBoolean',
+              data: { prop: 'aria-checked', bool: 'false' },
+              output: '<View aria-checked={false} />',
+            },
+          ],
+        },
+      ],
+    },
     { code: '<View aria-live="rude" />', errors: [{ messageId: 'notLive' }] },
     {
       code: '<View aria-valuenow="42" />',
