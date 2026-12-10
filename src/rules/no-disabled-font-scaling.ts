@@ -23,9 +23,12 @@ export default createRule('no-disabled-font-scaling', {
         'A maxFontSizeMultiplier of {{value}} stops text from growing past {{percent}}%. Use at least {{minimum}}, or 0 for no limit.',
     },
   },
-  create(context) {
-    const minimum = numberOption(context.options, 'minimumMultiplier', DEFAULT_MINIMUM_MULTIPLIER);
+  createOnce(context) {
+    let minimum = DEFAULT_MINIMUM_MULTIPLIER;
     return {
+      before() {
+        minimum = numberOption(context.options, 'minimumMultiplier', DEFAULT_MINIMUM_MULTIPLIER);
+      },
       JSXOpeningElement(node) {
         const allowProp = getProp(node.attributes, 'allowFontScaling');
         if (allowProp !== undefined && looseBoolean(allowProp) === false) {

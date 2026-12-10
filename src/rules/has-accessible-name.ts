@@ -154,12 +154,9 @@ export default createRule('has-accessible-name', {
         '<{{element}}> has no accessible name, so screen readers announce it without saying what it controls. Add accessibilityLabel or aria-label.',
     },
   },
-  create(context) {
-    const touchables = stringListConfig(context.options, context.settings, 'touchables');
-    const options: NameOptions = {
-      textComponents: stringListConfig(context.options, context.settings, 'textComponents'),
-      iconComponents: stringListConfig(context.options, context.settings, 'iconComponents'),
-    };
+  createOnce(context) {
+    let touchables: string[] = [];
+    let options: NameOptions = { textComponents: [], iconComponents: [] };
     let customNames: Set<string> | undefined;
     const isControl = (name: string): boolean => {
       if (!CONTROLS.includes(name)) return false;
@@ -172,6 +169,15 @@ export default createRule('has-accessible-name', {
       return linkNames.has(name);
     };
     return {
+      before() {
+        touchables = stringListConfig(context.options, context.settings, 'touchables');
+        options = {
+          textComponents: stringListConfig(context.options, context.settings, 'textComponents'),
+          iconComponents: stringListConfig(context.options, context.settings, 'iconComponents'),
+        };
+        customNames = undefined;
+        linkNames = undefined;
+      },
       JSXElement(node) {
         const opening = node.openingElement;
         const name = elementName(opening);

@@ -131,7 +131,7 @@ export default createRule('has-valid-accessibility-actions', {
         'accessibilityActions: action "{{name}}" has no case in onAccessibilityAction; handle it or remove it',
     },
   },
-  create(context) {
+  createOnce(context) {
     /** Checks one action and returns its name when it is a known string. */
     function checkAction(node: JSX.JSXOpeningElement, action: JSX.Node): string | undefined {
       const inner = unwrap(action);

@@ -31,13 +31,16 @@ export default createRule('no-nested-touchables', {
       nested: 'Elements with accessible={true} must not have any clickable elements inside',
     },
   },
-  create(context) {
-    const touchables = stringListConfig(context.options, context.settings, 'touchables');
+  createOnce(context) {
+    let touchables: string[] = [];
     const isClickable = (opening: JSX.JSXOpeningElement): boolean => {
       const name = elementName(opening);
       return isTouchable(name, touchables) || name === 'Button';
     };
     return {
+      before() {
+        touchables = stringListConfig(context.options, context.settings, 'touchables');
+      },
       JSXElement(node) {
         const opening = node.openingElement;
         if (looseBoolean(getProp(opening.attributes, 'accessible')) !== true) return;

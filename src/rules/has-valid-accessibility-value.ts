@@ -20,7 +20,7 @@ export default createRule('has-valid-accessibility-value', {
       notNumber: 'accessibilityValue {{key}} value must be an integer',
     },
   },
-  create(context) {
+  createOnce(context) {
     return {
       JSXOpeningElement(node) {
         const prop = getProp(node.attributes, 'accessibilityValue');

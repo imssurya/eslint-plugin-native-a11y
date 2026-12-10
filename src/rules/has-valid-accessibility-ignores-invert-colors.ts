@@ -45,14 +45,21 @@ export default createRule('has-valid-accessibility-ignores-invert-colors', {
         'Found an element which will be inverted. Add the accessibilityIgnoresInvertColors prop',
     },
   },
-  create(context) {
-    const extraComponents = stringListOption(context.options, 'invertableComponents');
-    const hasOptions = context.options.length > 0;
+  createOnce(context) {
+    let extraComponents: string[] = [];
+    let hasOptions = false;
     let hasImports = false;
     let reactNativeImage: string | undefined;
-    const elements: WithParent<JSX.JSXElement>[] = [];
+    let elements: WithParent<JSX.JSXElement>[] = [];
 
     return {
+      before() {
+        extraComponents = stringListOption(context.options, 'invertableComponents');
+        hasOptions = context.options.length > 0;
+        hasImports = false;
+        reactNativeImage = undefined;
+        elements = [];
+      },
       ImportDeclaration(node) {
         hasImports = true;
         if (node.source.value !== 'react-native') return;

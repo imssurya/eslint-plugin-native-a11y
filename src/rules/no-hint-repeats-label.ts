@@ -26,8 +26,7 @@ export default createRule('no-hint-repeats-label', {
         'accessibilityHint repeats {{prop}}, so screen readers say it twice. Say what happens instead, for example "Saves your changes", or remove the hint.',
     },
   },
-  create(context) {
-    const { sourceCode } = context;
+  createOnce(context) {
     return {
       JSXOpeningElement(node) {
         const hintProp = getProp(node.attributes, 'accessibilityHint');
@@ -53,7 +52,7 @@ export default createRule('no-hint-repeats-label', {
             !hintValue.known &&
             hintExpression !== undefined &&
             labelExpression !== undefined &&
-            sourceCode.getText(hintExpression) === sourceCode.getText(labelExpression);
+            context.sourceCode.getText(hintExpression) === context.sourceCode.getText(labelExpression);
 
           if (sameString || sameExpression) {
             context.report({ node: hintProp, messageId: 'repeatsLabel', data: { prop } });

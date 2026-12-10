@@ -45,7 +45,7 @@ export function createValidPropRule(spec: ValidPropRuleSpec): Rule.RuleModule {
       messages,
       ...(spec.deprecated === true ? { deprecated: true } : {}),
     },
-    create(context) {
+    createOnce(context) {
       return {
         JSXAttribute(node) {
           const name = attributeName(node);

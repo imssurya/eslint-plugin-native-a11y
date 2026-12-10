@@ -31,10 +31,14 @@ export default createRule('has-valid-accessibility-descriptors', {
       addInputLabel: 'Add an accessibilityLabel (then replace the placeholder text).',
     },
   },
-  create(context) {
-    const touchables = stringListConfig(context.options, context.settings, 'touchables');
+  createOnce(context) {
+    let touchables: string[] = [];
     const textInput = createReactNativeImportTracker('TextInput');
     return {
+      before() {
+        touchables = stringListConfig(context.options, context.settings, 'touchables');
+        textInput.reset();
+      },
       ImportDeclaration: textInput.visitImport,
       JSXOpeningElement(node) {
         const name = elementName(node);

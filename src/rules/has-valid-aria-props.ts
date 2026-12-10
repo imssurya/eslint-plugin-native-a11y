@@ -25,11 +25,16 @@ export default createRule('has-valid-aria-props', {
       emptyString: '{{prop}} must not be empty: screen readers would have nothing to read.',
     },
   },
-  create(context) {
-    const allowed = stringListOption(context.options, 'allow');
-    const touchables = stringListConfig(context.options, context.settings, 'touchables');
-    const isWebFile = /\.web\.(js|jsx|ts|tsx)$/.test(context.filename ?? '');
+  createOnce(context) {
+    let allowed: string[] = [];
+    let touchables: string[] = [];
+    let isWebFile = false;
     return {
+      before() {
+        allowed = stringListOption(context.options, 'allow');
+        touchables = stringListConfig(context.options, context.settings, 'touchables');
+        isWebFile = /\.web\.(js|jsx|ts|tsx)$/.test(context.filename ?? '');
+      },
       JSXOpeningElement(node) {
         const name = elementName(node);
         // Lower-case tags are DOM elements (react-native-web or plain React): jsx-a11y covers those.

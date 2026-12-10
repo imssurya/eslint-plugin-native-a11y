@@ -10,6 +10,11 @@ export function createReactNativeImportTracker(importedName: string) {
   let localName: string | undefined;
 
   return {
+    /** Forgets the previous file's imports. */
+    reset(): void {
+      hasImports = false;
+      localName = undefined;
+    },
     visitImport(node: ESTree.ImportDeclaration): void {
       hasImports = true;
       if (node.source.value !== 'react-native') return;

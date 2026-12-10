@@ -9,6 +9,10 @@
 - New rule `text-input-has-label`: a `TextInput` needs a label, and a placeholder isn't one (WCAG 3.3.2, 4.1.2). In `strict` ([#25](https://github.com/imssurya/eslint-plugin-native-a11y/pull/25), thanks @DYYKARE).
 - New rule `touch-target-size`: a touchable whose `width` or `height` (inline or in a same-file `StyleSheet`) is below 24 needs a `hitSlop` that makes up the difference; the `minimumSize` option sets a stricter 44 or 48 (WCAG 2.5.8). In `strict` ([#10](https://github.com/imssurya/eslint-plugin-native-a11y/issues/10)).
 
+### Changed
+
+- The rules use Oxlint's `createOnce` API, wrapped with `eslintCompatPlugin` from `@oxlint/plugins` (now a dependency), so Oxlint can set each rule up once instead of once per file. ESLint 8, 9 and 10 behave as before ([#12](https://github.com/imssurya/eslint-plugin-native-a11y/issues/12)).
+
 ## 0.2.0 (2026-12-06)
 
 The first release with outside contributions: thank you, @dipesh-singh07 and @sakshi5925.

@@ -19,9 +19,12 @@ export default createRule('has-accessibility-props', {
         '<{{touchable}}> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set',
     },
   },
-  create(context) {
-    const touchables = stringListConfig(context.options, context.settings, 'touchables');
+  createOnce(context) {
+    let touchables: string[] = [];
     return {
+      before() {
+        touchables = stringListConfig(context.options, context.settings, 'touchables');
+      },
       JSXOpeningElement(node) {
         const name = elementName(node);
         const { attributes } = node;

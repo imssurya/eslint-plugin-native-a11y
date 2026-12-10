@@ -93,6 +93,31 @@ function oxlint(): Problem[] {
   }));
 }
 
+/** Runs Oxlint on one thread over the given files and returns the names of the files it reported. */
+function oxlintFiles(files: Readonly<Record<string, string>>, rules: Readonly<Record<string, string>>): string[] {
+  const dir = mkdtempSync(join(tmpdir(), 'native-a11y-oxlint-'));
+  writeFileSync(
+    join(dir, '.oxlintrc.json'),
+    JSON.stringify({ jsPlugins: [{ name: 'native-a11y', specifier: join(root, 'dist', 'index.js') }], rules }),
+  );
+  const targets = Object.entries(files).map(([name, source]) => {
+    writeFileSync(join(dir, name), source);
+    return join(dir, name);
+  });
+  let stdout: string;
+  try {
+    stdout = execFileSync(
+      join(root, 'node_modules', '.bin', 'oxlint'),
+      ['--threads', '1', '-c', join(dir, '.oxlintrc.json'), '--format', 'json', ...targets],
+      { encoding: 'utf8' },
+    );
+  } catch (error: unknown) {
+    stdout = String(Reflect.get(Object(error), 'stdout'));
+  }
+  const report: { diagnostics: { filename: string }[] } = JSON.parse(stdout);
+  return report.diagnostics.map((d) => d.filename.slice(dir.length + 1)).sort();
+}
+
 describe('the built plugin gives the same results in every engine', () => {
   it('ESLint 10, 9, 8 (eslintrc) and Oxlint agree', async () => {
     const eslint10 = sorted(await eslintFlat('eslint'));
@@ -104,5 +129,17 @@ describe('the built plugin gives the same results in every engine', () => {
     expect(sorted(await eslintFlat('eslint-v9'))).toEqual(eslint10);
     expect(sorted(await eslint8Legacy())).toEqual(eslint10);
     expect(sorted(oxlint())).toEqual(eslint10);
+  });
+
+  it('Oxlint resets each rule between files', () => {
+    // Oxlint sets each rule up once (createOnce) and reuses it for every file. A file that
+    // imports TextInput under another name must not make the next file's plain
+    // <TextInput /> look like a custom component.
+    const files: Record<string, string> = {};
+    for (const n of [1, 2, 3]) {
+      files[`a${n}.jsx`] = "import { TextInput as Input } from 'react-native';\nexport const A = () => <Input />;\n";
+      files[`b${n}.jsx`] = 'export const B = () => <TextInput />;\n';
+    }
+    expect(oxlintFiles(files, { 'native-a11y/text-input-has-label': 'error' })).toEqual(Object.keys(files).sort());
   });
 });

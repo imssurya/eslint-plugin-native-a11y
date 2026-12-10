@@ -17,8 +17,7 @@ export default createRule('no-test-id-as-label', {
         '{{prop}} repeats testID. testID is for tests; {{prop}} is read aloud to people, so write it for them.',
     },
   },
-  create(context) {
-    const { sourceCode } = context;
+  createOnce(context) {
     return {
       JSXOpeningElement(node) {
         const testIdProp = getProp(node.attributes, 'testID');
@@ -44,7 +43,7 @@ export default createRule('no-test-id-as-label', {
             !testIdValue.known &&
             testIdExpression !== undefined &&
             labelExpression !== undefined &&
-            sourceCode.getText(testIdExpression) === sourceCode.getText(labelExpression);
+            context.sourceCode.getText(testIdExpression) === context.sourceCode.getText(labelExpression);
 
           if (sameString || sameExpression) {
             context.report({ node: labelProp, messageId: 'sameAsTestId', data: { prop } });

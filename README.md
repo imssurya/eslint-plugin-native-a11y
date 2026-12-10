@@ -154,7 +154,7 @@ Rule-level lists are merged with project settings, so they can both remain in us
 
 - ESLint 8.57+ (`.eslintrc`), ESLint 9 and 10 (flat config); Oxlint 1.x.
 - JavaScript and TypeScript (espree or typescript-eslint's parser).
-- Node.js 18.18 or later. The package is CommonJS with types, and has no runtime dependencies.
+- Node.js 18.18 or later. The package is CommonJS with types. Its one runtime dependency is [`@oxlint/plugins`](https://www.npmjs.com/package/@oxlint/plugins), which lets the same rules run with Oxlint's `createOnce` API and in ESLint.
 
 ## Test-time checks: `native-a11y`
 

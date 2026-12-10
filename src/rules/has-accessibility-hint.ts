@@ -13,7 +13,7 @@ export default createRule('has-accessibility-hint', {
       missingHint: 'has accessibilityLabel prop but no accessibilityHint',
     },
   },
-  create(context) {
+  createOnce(context) {
     return {
       JSXOpeningElement(node) {
         if (

@@ -21,7 +21,7 @@ export default createRule('has-valid-accessibility-state', {
       replaceWithBoolean: 'Replace "{{value}}" with {{replacement}}',
     },
   },
-  create(context) {
+  createOnce(context) {
     return {
       JSXOpeningElement(node) {
         const prop = getProp(node.attributes, 'accessibilityState');

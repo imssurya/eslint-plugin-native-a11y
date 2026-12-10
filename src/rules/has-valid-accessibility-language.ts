@@ -26,7 +26,7 @@ export default createRule('has-valid-accessibility-language', {
         'accessibilityLanguage "{{value}}" is not a valid BCP 47 language tag (for example "en", "en-US", or "zh-Hans-CN").',
     },
   },
-  create(context) {
+  createOnce(context) {
     return {
       JSXOpeningElement(node) {
         const prop = getProp(node.attributes, 'accessibilityLanguage');

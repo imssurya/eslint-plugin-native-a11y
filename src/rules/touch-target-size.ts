@@ -166,11 +166,16 @@ export default createRule('touch-target-size', {
         'This touch target is {{dimensions}}, below the minimum of {{minimum}}. Make it larger, or add hitSlop that makes up the difference.',
     },
   },
-  create(context) {
-    const minimum = numberOption(context.options, 'minimumSize', DEFAULT_MINIMUM_SIZE);
-    const touchables = stringListConfig(context.options, context.settings, 'touchables');
-    const candidates: Candidate[] = [];
+  createOnce(context) {
+    let minimum = DEFAULT_MINIMUM_SIZE;
+    let touchables: string[] = [];
+    let candidates: Candidate[] = [];
     return {
+      before() {
+        minimum = numberOption(context.options, 'minimumSize', DEFAULT_MINIMUM_SIZE);
+        touchables = stringListConfig(context.options, context.settings, 'touchables');
+        candidates = [];
+      },
       JSXOpeningElement(node) {
         if (!isTouchable(elementName(node), touchables)) return;
         // A spread may carry the style or the hitSlop.

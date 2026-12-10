@@ -26,7 +26,7 @@ Node.js 20 or later for development. The project uses npm.
 
 1. **Open an issue first** (use the "Rule proposal" template). Say what it catches, which WCAG criterion it maps to, and show code that is wrong and code that is right. Agreeing on scope first saves you rework.
 2. Create `src/rules/<rule-name>.ts`. Copy a small rule as a template, for example [no-test-id-as-label](src/rules/no-test-id-as-label.ts):
-   - build it with `createRule(name, { meta, create })` from `src/util/create-rule.ts`
+   - build it with `createRule(name, { meta, createOnce })` from `src/util/create-rule.ts`. `createOnce` is Oxlint's faster API: it runs once and its visitors are reused for every file, so read `context.options`, `context.settings` and `context.filename`, and reset any per-file state, in a `before()` visitor, never in the body of `createOnce` (ESLint gets a `create` that does the same). `createRule` still accepts a plain `create`, which is passed through unchanged, but new rules should use `createOnce`
    - read props with the helpers in `src/util/jsx.ts`
    - read values with `attributeValue` from `src/util/static-value.ts`, and **only report values that are `known`**: a variable, a call or a condition must never cause a report
    - use `messageId`s and plain-English messages that say what to do

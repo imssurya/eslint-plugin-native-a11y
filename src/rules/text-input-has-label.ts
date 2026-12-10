@@ -35,9 +35,12 @@ export default createRule('text-input-has-label', {
       useLabel: 'Use the placeholder as accessibilityLabel (then check the wording).',
     },
   },
-  create(context) {
+  createOnce(context) {
     const textInput = createReactNativeImportTracker('TextInput');
     return {
+      before() {
+        textInput.reset();
+      },
       ImportDeclaration: textInput.visitImport,
       JSXOpeningElement(node) {
         if (!textInput.matches(elementName(node))) return;
