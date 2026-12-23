@@ -125,7 +125,7 @@ jsxTester.run('has-valid-aria-props: component origin', aria, {
   valid: [own('View', '<View aria-describedby="hint" />')],
   invalid: [
     { code: "import * as RN from 'react-native';\nconst a = <RN.View aria-describedby=\"hint\" />;", errors: [{ messageId: 'unsupported' }] },
-    { code: own('View', '<View aria-hidden="true" />'), errors: [{ messageId: 'notBoolean' }] },
+    { code: own('View', '<View aria-live="rude" />'), errors: [{ messageId: 'notLive' }] },
   ],
 });
 
