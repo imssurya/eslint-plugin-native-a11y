@@ -2,6 +2,8 @@
 
 Thanks for helping make React Native apps accessible. Small pull requests are the best kind: one rule, one fix or one false positive at a time.
 
+The [roadmap](https://github.com/imssurya/eslint-plugin-native-a11y/issues/64) lists everything that's up for grabs, by size. You don't need to be an accessibility expert: each issue says what the problem is and who it affects. Questions are welcome in the issue or in [Discussions](https://github.com/imssurya/eslint-plugin-native-a11y/discussions/categories/q-a). Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## Pick an issue
 
 Issues labelled [`good first issue`](https://github.com/imssurya/eslint-plugin-native-a11y/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee) or [`help wanted`](https://github.com/imssurya/eslint-plugin-native-a11y/issues?q=is%3Aopen+label%3A%22help+wanted%22+no%3Aassignee) are ready to work on. Comment `/assign` on one and it's assigned to you, so two people don't build the same thing. If you can't finish it, comment `/unassign` so someone else can pick it up. For anything else, open an issue first and we'll agree on the approach.
@@ -9,6 +11,12 @@ Issues labelled [`good first issue`](https://github.com/imssurya/eslint-plugin-n
 Good first issues are for your first contribution here. Please take one at a time, and once you've had one merged, pick from `help wanted` instead, so newcomers always have somewhere to start.
 
 Comment `/assign` first; PRs for issues assigned to someone else, or opened without asking, may be closed.
+
+## Help without writing a rule
+
+- **Try it on your app** and [report what's wrong](https://github.com/imssurya/eslint-plugin-native-a11y/issues/new?template=false-positive.yml). A rule that reports correct code is the most useful bug report there is.
+- **Tell us what gets in your way.** If you use a screen reader, larger text or voice control, say which problems you run into most in mobile apps, in [Ideas](https://github.com/imssurya/eslint-plugin-native-a11y/discussions/categories/ideas).
+- **Improve the docs.** If a page was unclear to you, it's unclear to others.
 
 ## Set up
 

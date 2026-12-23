@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or idea
+    url: https://github.com/imssurya/eslint-plugin-native-a11y/discussions
+    about: Ask how to set something up, or talk through an idea before proposing it
+  - name: Security problem
+    url: https://github.com/imssurya/eslint-plugin-native-a11y/security/advisories/new
+    about: Report a vulnerability privately

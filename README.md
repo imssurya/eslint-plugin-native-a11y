@@ -140,7 +140,7 @@ These settings are supported by rules that classify components:
 
 | Setting | Rules |
 |---|---|
-| `touchables` | `has-accessible-name`, `has-valid-accessibility-descriptors`, `has-valid-accessibility-role`, `has-valid-aria-props`, `no-nested-touchables`, `has-accessibility-props` |
+| `touchables` | `has-accessible-name`, `has-valid-accessibility-descriptors`, `has-valid-accessibility-role`, `has-valid-aria-props`, `no-nested-touchables`, `touch-target-size`, `has-accessibility-props` |
 | `textComponents` | `has-accessible-name` |
 | `iconComponents` | `has-accessible-name` |
 
@@ -165,11 +165,13 @@ await render(<ListingCard listing={goat} onToggleFavorite={save} />);
 expect(screen.root).toBeAccessible();
 ```
 
-It works with React Native Testing Library 14 and 13 and with react-test-renderer, and has 11 rules (names, roles, inputs, toggles, nested controls, target size, text scaling).
+It works with React Native Testing Library 14 and 13 and with react-test-renderer, and has 13 rules (names, roles, inputs, toggles, nested controls, target size, text scaling, contrast).
 
 ## Contributing
 
-New rules, false-positive reports and fixes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled `good first issue` are small and come with a test plan: comment `/assign` on one to take it.
+**We're looking for contributors**, and you don't need to be an accessibility expert. The [roadmap](https://github.com/imssurya/eslint-plugin-native-a11y/issues/64) lists the open tasks by size, and each one says what to build and how to test it. Comment `/assign` on an issue to take it, then follow [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Not writing code? Try the rules on your app and [report anything wrong](https://github.com/imssurya/eslint-plugin-native-a11y/issues/new?template=false-positive.yml), or ask a question in [Discussions](https://github.com/imssurya/eslint-plugin-native-a11y/discussions).
 
 ## Credits
 
