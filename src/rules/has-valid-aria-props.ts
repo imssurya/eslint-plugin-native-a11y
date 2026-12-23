@@ -1,5 +1,6 @@
 import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListConfig, stringListOption } from '../util/create-rule';
-import { ARIA_PROPS, isHostComponent } from '../util/components';
+import { createComponentNames } from '../util/component-names';
+import { ARIA_PROPS } from '../util/components';
 import { attributeName, elementName } from '../util/jsx';
 import { attributeValue } from '../util/static-value';
 
@@ -29,8 +30,10 @@ export default createRule('has-valid-aria-props', {
     let allowed: string[] = [];
     let touchables: string[] = [];
     let isWebFile = false;
+    const components = createComponentNames(() => context.sourceCode.ast);
     return {
       before() {
+        components.reset();
         allowed = stringListOption(context.options, 'allow');
         touchables = stringListConfig(context.options, context.settings, 'touchables');
         isWebFile = /\.web\.(js|jsx|ts|tsx)$/.test(context.filename ?? '');
@@ -40,7 +43,7 @@ export default createRule('has-valid-aria-props', {
         // Lower-case tags are DOM elements (react-native-web or plain React): jsx-a11y covers those.
         if (/^[a-z]/.test(name)) return;
         // A custom component may take aria-* props for the web; only React Native's own drop them.
-        const isHost = isHostComponent(name, touchables);
+        const isHost = components.isHostComponent(name, touchables);
         for (const attribute of node.attributes) {
           if (attribute.type !== 'JSXAttribute') continue;
           const prop = attributeName(attribute);

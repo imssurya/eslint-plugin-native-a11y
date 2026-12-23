@@ -1,6 +1,6 @@
 # `native-a11y/no-nested-touchables`
 
-Disallows touchables (and `Button`) inside an element with `accessible={true}`.
+Disallows touchables (and `Button`) inside an element with `accessible={true}`. Your own components with one of those names count too: they're just as hard to reach in there.
 
 **Configs:** `recommended`, `strict`, `basic`, `ios`, `android`, `all`
 

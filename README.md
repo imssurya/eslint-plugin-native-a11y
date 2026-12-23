@@ -119,6 +119,13 @@ What behaves differently:
 | [has-valid-accessibility-traits](docs/rules/has-valid-accessibility-traits.md) | The removed `accessibilityTraits` | – | 🗑️ |
 | [has-valid-accessibility-states](docs/rules/has-valid-accessibility-states.md) | The removed `accessibilityStates` | – | 🗑️ |
 
+### Which components are checked
+
+Rules about touchables, inputs and roles look at where a component comes from, not only at its name:
+
+- **React Native's own components are checked**, including from `react-native-gesture-handler` and Reanimated, however you write them: `<Pressable>`, `<Btn>` after `import { Pressable as Btn }`, `<RN.Pressable>` after `import * as RN`, or a component made with `createAnimatedComponent(Pressable)`.
+- **Your own components are left alone**, even one named `Pressable` or `Text`, because the plugin can't see what they do with their props. To check one that passes its props on to React Native, list it in `touchables` (below).
+
 ### Shared component settings
 
 Configure custom components once in `settings['native-a11y']`, instead of repeating them in every rule:

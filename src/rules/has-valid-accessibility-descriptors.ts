@@ -1,8 +1,7 @@
 import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListConfig } from '../util/create-rule';
-import { isTouchable } from '../util/components';
+import { createComponentNames } from '../util/component-names';
 import { isHiddenFromAssistiveTech } from '../util/hidden';
 import { elementName, hasAnyProp, hasSpreadProps } from '../util/jsx';
-import { createReactNativeImportTracker } from '../util/react-native-imports';
 
 const DESCRIPTOR_PROPS = [
   'role',
@@ -33,17 +32,16 @@ export default createRule('has-valid-accessibility-descriptors', {
   },
   createOnce(context) {
     let touchables: string[] = [];
-    const textInput = createReactNativeImportTracker('TextInput');
+    const components = createComponentNames(() => context.sourceCode.ast);
     return {
       before() {
         touchables = stringListConfig(context.options, context.settings, 'touchables');
-        textInput.reset();
+        components.reset();
       },
-      ImportDeclaration: textInput.visitImport,
       JSXOpeningElement(node) {
         const name = elementName(node);
-        const touchable = isTouchable(name, touchables);
-        if (!touchable && !textInput.matches(name)) return;
+        const touchable = components.isTouchable(name, touchables);
+        if (!touchable && components.resolve(name) !== 'TextInput') return;
         if (hasAnyProp(node.attributes, DESCRIPTOR_PROPS) || hasSpreadProps(node.attributes)) return;
         // Hidden from screen readers on both platforms: nothing to describe.
         if (isHiddenFromAssistiveTech(node.attributes)) return;

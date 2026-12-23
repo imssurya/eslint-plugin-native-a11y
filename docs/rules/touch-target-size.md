@@ -41,7 +41,7 @@ Correct:
 
 `minimumSize` (number, default `24`): the smallest `width` and `height` allowed. Use `44` for the iOS guideline or `48` for Android.
 
-`touchables` (string array): extra components to treat as touchables.
+`touchables` (string array): extra components to treat as touchables. Your own components aren't checked otherwise, whatever they're named: see [Which components are checked](../../README.md#which-components-are-checked).
 
 ```js
 'native-a11y/touch-target-size': ['error', { minimumSize: 44 }]

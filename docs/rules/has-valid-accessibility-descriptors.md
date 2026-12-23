@@ -6,7 +6,7 @@ Requires touchables and `TextInput` to describe themselves to assistive technolo
 
 ## Why
 
-Without a role or a label, a screen reader can't say what a control is. When a file has imports, `TextInput` is only checked if imported from `react-native` (including aliased imports). Elements with spread props are skipped, because the props may come from the spread.
+Without a role or a label, a screen reader can't say what a control is. Your own components are left alone, even one named `Pressable` or `TextInput`, unless you list them in `touchables`: see [Which components are checked](../../README.md#which-components-are-checked). Elements with spread props are skipped, because the props may come from the spread.
 
 Elements hidden from screen readers on both platforms are skipped: `aria-hidden={true}`, or `accessibilityElementsHidden` (iOS) together with `importantForAccessibility="no-hide-descendants"` (Android).
 

@@ -4,6 +4,9 @@ import type * as ESTree from 'estree';
  * Tracks a named import from `'react-native'` so rules only target React Native's own component
  * (including aliases like `import { TextInput as Input } from 'react-native'`), while still
  * checking files that have no imports at all.
+ *
+ * New rules should use `createComponentNames` (component-names.ts), which also follows
+ * `import * as RN` and `createAnimatedComponent`.
  */
 export function createReactNativeImportTracker(importedName: string) {
   let hasImports = false;

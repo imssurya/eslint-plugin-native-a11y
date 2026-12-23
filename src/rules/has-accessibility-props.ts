@@ -1,5 +1,5 @@
 import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListConfig } from '../util/create-rule';
-import { isTouchable } from '../util/components';
+import { createComponentNames } from '../util/component-names';
 import { elementName, getProp, hasAnyProp, hasEveryProp, hasProp } from '../util/jsx';
 import { looseBoolean } from '../util/static-value';
 
@@ -21,15 +21,17 @@ export default createRule('has-accessibility-props', {
   },
   createOnce(context) {
     let touchables: string[] = [];
+    const components = createComponentNames(() => context.sourceCode.ast);
     return {
       before() {
+        components.reset();
         touchables = stringListConfig(context.options, context.settings, 'touchables');
       },
       JSXOpeningElement(node) {
         const name = elementName(node);
         const { attributes } = node;
         if (
-          isTouchable(name, touchables) &&
+          components.isTouchable(name, touchables) &&
           hasAnyProp(attributes, DEPRECATED_PROPS) &&
           (hasProp(attributes, 'accessibilityRole') || !hasEveryProp(attributes, DEPRECATED_PROPS)) &&
           looseBoolean(getProp(attributes, 'accessible')) !== false

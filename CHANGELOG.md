@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Upgrading can add and remove reports, because rules now look at where a component comes from.
+
+### Changed
+
+- Rules recognise React Native's components by their import, not only by name. Renamed (`import { Pressable as Btn }`), namespaced (`<RN.Pressable>`) and animated (`createAnimatedComponent(Pressable)`) components are now checked. See [Which components are checked](README.md#which-components-are-checked).
+
+### Fixed
+
+- Your own components named `Pressable`, `Touchable`, `Text`, `View` and so on are no longer reported as if they were React Native's. List them in `touchables` to check them. `no-nested-touchables` still counts them, since they can't be reached inside an `accessible` group either way.
+
 ## 0.3.0 (2026-12-23)
 
 Upgrading can report new problems: `recommended` gains `no-hint-repeats-label`, `strict` also gains `text-input-has-label` and `touch-target-size`, and `has-accessible-name` and `has-valid-accessibility-actions` check more.

@@ -7,7 +7,7 @@ import {
   STRING_LIST_SCHEMA,
   stringListConfig,
 } from '../util/create-rule';
-import { isTouchable } from '../util/components';
+import { createComponentNames } from '../util/component-names';
 import { elementName, getProp, hasSpreadProps } from '../util/jsx';
 import { attributeExpression, attributeValue, objectEntries, unwrap } from '../util/static-value';
 
@@ -170,14 +170,16 @@ export default createRule('touch-target-size', {
     let minimum = DEFAULT_MINIMUM_SIZE;
     let touchables: string[] = [];
     let candidates: Candidate[] = [];
+    const components = createComponentNames(() => context.sourceCode.ast);
     return {
       before() {
+        components.reset();
         minimum = numberOption(context.options, 'minimumSize', DEFAULT_MINIMUM_SIZE);
         touchables = stringListConfig(context.options, context.settings, 'touchables');
         candidates = [];
       },
       JSXOpeningElement(node) {
-        if (!isTouchable(elementName(node), touchables)) return;
+        if (!components.isTouchable(elementName(node), touchables)) return;
         // A spread may carry the style or the hitSlop.
         if (hasSpreadProps(node.attributes)) return;
         const style = getProp(node.attributes, 'style');

@@ -1,14 +1,8 @@
 import type * as JSX from 'estree-jsx';
 import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListConfig } from '../util/create-rule';
-import {
-  DEFAULT_CONTAINER_COMPONENTS,
-  DEFAULT_TEXT_COMPONENTS,
-  INTERACTIVE_ROLES,
-  isHostComponent,
-  isNamelessComponent,
-  isTouchable,
-  LABEL_PROPS,
-} from '../util/components';
+import type { ComponentNames } from '../util/component-names';
+import { createComponentNames } from '../util/component-names';
+import { INTERACTIVE_ROLES, isNamelessComponent, LABEL_PROPS } from '../util/components';
 import type { JsxAttributeItem } from '../util/jsx';
 import { elementName, getProp, hasSpreadProps } from '../util/jsx';
 import { isHiddenFromAssistiveTech } from '../util/hidden';
@@ -17,61 +11,16 @@ import { attributeValue, looseBoolean, unwrap } from '../util/static-value';
 type JsxChild = JSX.JSXElement['children'][number];
 
 interface NameOptions {
+  readonly components: ComponentNames;
   readonly textComponents: readonly string[];
   readonly iconComponents: readonly string[];
 }
 
 /** React Native's own controls that need a label even without `onPress`. `Slider` moved to the community package. */
 const CONTROLS: readonly string[] = ['Switch', 'Slider'];
-const CONTROL_SOURCES: readonly string[] = ['react-native', '@react-native-community/slider'];
 
 /** Routers whose `Link` is pressable, so it needs a name like any touchable. */
 const LINK_SOURCES: readonly string[] = ['expo-router', '@react-navigation/native'];
-
-/** Local names of `Link` imported from a router, e.g. `import { Link as RouterLink } from 'expo-router'`. */
-function routerLinkNames(program: JSX.Program): Set<string> {
-  const names = new Set<string>();
-  for (const statement of program.body) {
-    if (statement.type !== 'ImportDeclaration' || !LINK_SOURCES.includes(String(statement.source.value))) continue;
-    for (const specifier of statement.specifiers) {
-      if (
-        specifier.type === 'ImportSpecifier' &&
-        specifier.imported.type === 'Identifier' &&
-        specifier.imported.name === 'Link'
-      ) {
-        names.add(specifier.local.name);
-      }
-    }
-  }
-  return names;
-}
-
-/**
- * Names the file gives its own components, or imports from somewhere other than React Native.
- * A `Switch` or `Slider` among them is a custom component (an animated `Slider` indicator, an
- * image `Slider`), so it's only checked when listed in `touchables`.
- */
-function customComponentNames(program: JSX.Program): Set<string> {
-  const names = new Set<string>();
-  for (const statement of program.body) {
-    const node =
-      (statement.type === 'ExportNamedDeclaration' || statement.type === 'ExportDefaultDeclaration') &&
-      statement.declaration
-        ? statement.declaration
-        : statement;
-    if (node.type === 'ImportDeclaration') {
-      if (CONTROL_SOURCES.includes(String(node.source.value))) continue;
-      for (const specifier of node.specifiers) names.add(specifier.local.name);
-    } else if ((node.type === 'FunctionDeclaration' || node.type === 'ClassDeclaration') && node.id) {
-      names.add(node.id.name);
-    } else if (node.type === 'VariableDeclaration') {
-      for (const declarator of node.declarations) {
-        if (declarator.id.type === 'Identifier') names.add(declarator.id.name);
-      }
-    }
-  }
-  return names;
-}
 
 /** A label prop that is present and not a known empty string. */
 function hasLabel(attributes: readonly JsxAttributeItem[]): boolean {
@@ -112,14 +61,15 @@ function mayProvideName(children: readonly JsxChild[], options: NameOptions): bo
         const name = elementName(child.openingElement);
         const { attributes } = child.openingElement;
         if (hasLabel(attributes) || hasSpreadProps(attributes)) return true;
-        if (DEFAULT_TEXT_COMPONENTS.includes(name) || options.textComponents.includes(name)) {
+        if (options.components.isTextComponent(name, options.textComponents)) {
           return mayProvideName(child.children, options);
         }
-        if (isNamelessComponent(name, options.iconComponents)) {
+        // Icon sets come from many packages, so they go by name. A renamed Image is found by its import.
+        if (isNamelessComponent(name, options.iconComponents) || isNamelessComponent(options.components.resolve(name) ?? '', [])) {
           const alt = knownString(attributes, 'alt');
           return alt !== undefined && alt.trim() !== '';
         }
-        if (DEFAULT_CONTAINER_COMPONENTS.includes(name)) return mayProvideName(child.children, options);
+        if (options.components.isContainer(name)) return mayProvideName(child.children, options);
         return true;
       }
       default:
@@ -156,27 +106,17 @@ export default createRule('has-accessible-name', {
   },
   createOnce(context) {
     let touchables: string[] = [];
-    let options: NameOptions = { textComponents: [], iconComponents: [] };
-    let customNames: Set<string> | undefined;
-    const isControl = (name: string): boolean => {
-      if (!CONTROLS.includes(name)) return false;
-      customNames ??= customComponentNames(context.sourceCode.ast);
-      return !customNames.has(name);
-    };
-    let linkNames: Set<string> | undefined;
-    const isRouterLink = (name: string): boolean => {
-      linkNames ??= routerLinkNames(context.sourceCode.ast);
-      return linkNames.has(name);
-    };
+    const components = createComponentNames(() => context.sourceCode.ast);
+    let options: NameOptions = { components, textComponents: [], iconComponents: [] };
     return {
       before() {
         touchables = stringListConfig(context.options, context.settings, 'touchables');
+        components.reset();
         options = {
+          components,
           textComponents: stringListConfig(context.options, context.settings, 'textComponents'),
           iconComponents: stringListConfig(context.options, context.settings, 'iconComponents'),
         };
-        customNames = undefined;
-        linkNames = undefined;
       },
       JSXElement(node) {
         const opening = node.openingElement;
@@ -185,15 +125,15 @@ export default createRule('has-accessible-name', {
         const role = knownString(attributes, 'role') ?? knownString(attributes, 'accessibilityRole');
         // A custom component with a role names itself from its own props
         // (`<Chip role="checkbox" label="…" />`), so only React Native's components count.
-        const control = isControl(name);
-        const link = isRouterLink(name);
+        const control = CONTROLS.includes(components.resolve(name) ?? '');
+        const link = components.isImportedFrom(name, 'Link', LINK_SOURCES);
         // `asChild` hands the press to the child, which this rule checks on its own.
         // A dynamic `asChild` might be on, so only a known `false` keeps the Link in scope.
         const asChild = getProp(attributes, 'asChild');
         if (link && asChild !== undefined && looseBoolean(asChild) !== false) return;
         const isInteractive =
-          ((control || link || isTouchable(name, touchables)) && role !== 'none' && role !== 'presentation') ||
-          (role !== undefined && INTERACTIVE_ROLES.includes(role) && isHostComponent(name, touchables));
+          ((control || link || components.isTouchable(name, touchables)) && role !== 'none' && role !== 'presentation') ||
+          (role !== undefined && INTERACTIVE_ROLES.includes(role) && components.isHostComponent(name, touchables));
         if (!isInteractive) return;
         if (hasSpreadProps(attributes) || isHidden(attributes) || hasLabel(attributes)) return;
         if (mayProvideName(node.children, options)) return;
