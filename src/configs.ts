@@ -2,7 +2,7 @@ import type { Linter } from 'eslint';
 import { NAMESPACE } from './meta';
 import type { RuleName } from './rules';
 
-type RuleSet = Partial<Record<RuleName, Linter.RuleSeverity>>;
+type RuleSet = Partial<Record<RuleName, Linter.RuleSeverity | [Linter.RuleSeverity, Readonly<Record<string, unknown>>]>>;
 
 /** eslint-plugin-react-native-a11y 3.5.1's `basic` set, unchanged. */
 const BASIC: RuleSet = {
@@ -35,7 +35,8 @@ const ANDROID_ONLY: RuleSet = {
 const RECOMMENDED: RuleSet = {
   'has-accessible-name': 'error',
   'has-valid-accessibility-actions': 'error',
-  'has-valid-accessibility-descriptors': 'error',
+  // text-input-has-label covers inputs, so each one is reported once.
+  'has-valid-accessibility-descriptors': ['error', { textInputs: false }],
   'has-valid-accessibility-language': 'error',
   'has-valid-accessibility-live-region': 'error',
   'has-valid-accessibility-role': 'error',
@@ -47,18 +48,18 @@ const RECOMMENDED: RuleSet = {
   'no-hint-repeats-label': 'error',
   'no-nested-touchables': 'error',
   'no-test-id-as-label': 'error',
+  'text-input-has-label': 'error',
 };
 
+/** Every rule as an error, except has-accessibility-hint: Apple and Google treat hints as optional. */
 const STRICT: RuleSet = {
   ...RECOMMENDED,
-  'has-accessibility-hint': 'error',
   'has-accessibility-props': 'error',
   'has-valid-accessibility-component-type': 'error',
   'has-valid-accessibility-ignores-invert-colors': 'error',
   'has-valid-accessibility-states': 'error',
   'has-valid-accessibility-traits': 'error',
   'no-disabled-font-scaling': 'error',
-  'text-input-has-label': 'error',
   'touch-target-size': 'error',
 };
 

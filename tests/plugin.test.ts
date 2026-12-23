@@ -85,8 +85,16 @@ describe('configs', () => {
     }
   });
 
-  it('put every rule in strict', () => {
-    expect(Object.keys(plugin.configs.strict.rules ?? {}).sort()).toEqual(ruleIds(ruleNames));
+  it('put every rule in strict, except the hint rule', () => {
+    // Apple and Google treat hints as optional, so asking for one on every label is mostly noise.
+    const expected = ruleNames.filter((name) => name !== 'has-accessibility-hint');
+    expect(Object.keys(plugin.configs.strict.rules ?? {}).sort()).toEqual(ruleIds(expected));
+  });
+
+  it.each(['recommended', 'recommended-legacy', 'strict', 'strict-legacy'])('%s reports an unlabelled TextInput once', (name) => {
+    const rules = configsByName[name]?.rules ?? {};
+    expect(rules[`${NAMESPACE}/text-input-has-label`]).toBe('error');
+    expect(rules[`${NAMESPACE}/has-valid-accessibility-descriptors`]).toEqual(['error', { textInputs: false }]);
   });
 
   it('register the plugin under its namespace in flat configs', () => {

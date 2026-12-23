@@ -2,7 +2,7 @@
 
 Enforces that `TextInput` has a label. A placeholder is not a label.
 
-**Configs:** `strict`
+**Configs:** `recommended`, `strict`
 
 ## Why
 
@@ -12,7 +12,7 @@ The rule accepts `accessibilityLabel`, `aria-label`, `aria-labelledby` and `acce
 
 A dynamic label (`accessibilityLabel={t('email')}`), spread props, `TextInput` imported from another package (such as `react-native-paper`), and inputs hidden from screen readers on both platforms are not reported.
 
-[has-valid-accessibility-descriptors](has-valid-accessibility-descriptors.md) also reports a `TextInput` without a label, with a generic message. This rule says what is wrong and how to fix it, so it is in `strict` only, to avoid two reports for the same input in `recommended`.
+[has-valid-accessibility-descriptors](has-valid-accessibility-descriptors.md) can also report a `TextInput` without a label, with a generic message. `recommended` and `strict` turn that part off (`textInputs: false`), so each input is reported once, by this rule.
 
 **WCAG:** [3.3.2 Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions) (Level A), [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value) (Level A)
 

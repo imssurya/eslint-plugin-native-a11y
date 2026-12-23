@@ -87,12 +87,12 @@ What behaves differently:
 | Config | What it is |
 |---|---|
 | `recommended` / `recommended-legacy` | The modern default. Leaves out the rules for props React Native removed, the optional-by-design hint rule and the iOS Smart Invert rule. |
-| `strict` / `strict-legacy` | Every rule, all as errors. |
+| `strict` / `strict-legacy` | Every rule as an error, except `has-accessibility-hint`: Apple and Google treat hints as optional, so asking for one on every label is mostly noise. |
 | `basic`, `ios`, `android`, `all` | The old plugin's configs (`.eslintrc`), with the same rules. Flat versions: `flat/basic`, `flat/ios`, `flat/android`, `flat/all`. |
 
 ## Rules
 
-✅ in `recommended` (⚠️ as a warning). All rules are in `strict`. 🆕 new in this plugin. 🗑️ deprecated: kept for drop-in compatibility.
+✅ in `recommended` (⚠️ as a warning). All rules are in `strict`, except `has-accessibility-hint`. 🆕 new in this plugin. 🗑️ deprecated: kept for drop-in compatibility.
 
 | Rule | What it checks | WCAG | |
 |---|---|---|---|
@@ -101,7 +101,7 @@ What behaves differently:
 | [no-disabled-font-scaling](docs/rules/no-disabled-font-scaling.md) | No `allowFontScaling={false}`, no `maxFontSizeMultiplier` below 2 | 1.4.4 | ⚠️ 🆕 |
 | [no-test-id-as-label](docs/rules/no-test-id-as-label.md) | `testID` isn't reused as the spoken label | 2.4.6 | ✅ 🆕 |
 | [no-hint-repeats-label](docs/rules/no-hint-repeats-label.md) | `accessibilityHint` doesn't repeat the label | 2.4.6 | ✅ 🆕 |
-| [text-input-has-label](docs/rules/text-input-has-label.md) | `TextInput` has a label, not just a placeholder | 3.3.2, 4.1.2 | 🆕 |
+| [text-input-has-label](docs/rules/text-input-has-label.md) | `TextInput` has a label, not just a placeholder | 3.3.2, 4.1.2 | ✅ 🆕 |
 | [touch-target-size](docs/rules/touch-target-size.md) | Touchables with a `width` or `height` below 24 have a `hitSlop` that makes up the difference | 2.5.8 | 🆕 |
 | [has-valid-accessibility-language](docs/rules/has-valid-accessibility-language.md) | `accessibilityLanguage` is a well-formed BCP 47 language tag | 3.1.2 | ✅ 🆕 |
 | [has-valid-accessibility-descriptors](docs/rules/has-valid-accessibility-descriptors.md) | Touchables and `TextInput` have a role, label or actions | 4.1.2 | ✅ |

@@ -2,11 +2,14 @@
 
 ## Unreleased
 
-Upgrading can add and remove reports, because rules now look at where a component comes from.
+Upgrading can add and remove reports, because rules now look at where a component comes from and the `recommended` and `strict` configs changed.
 
 ### Changed
 
 - Rules recognise React Native's components by their import, not only by name. Renamed (`import { Pressable as Btn }`), namespaced (`<RN.Pressable>`) and animated (`createAnimatedComponent(Pressable)`) components are now checked. See [Which components are checked](README.md#which-components-are-checked).
+
+- `recommended` gains `text-input-has-label`. In `recommended` and `strict`, `has-valid-accessibility-descriptors` leaves inputs to it (new option `textInputs: false`), so an unlabelled `TextInput` is reported once instead of twice.
+- `strict` no longer includes `has-accessibility-hint`: Apple and Google treat hints as optional. To keep it, add `'native-a11y/has-accessibility-hint': 'error'` to your rules. The `basic`, `ios`, `android` and `all` configs haven't changed.
 
 ### Fixed
 
