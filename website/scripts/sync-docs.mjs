@@ -19,6 +19,9 @@ function pageFor(repoPath) {
   return null;
 }
 
+/** The README's "Rules" section has its own page, so links to these headings go there. */
+const RULES_PAGE_ANCHORS = ['rules', 'which-components-are-checked', 'shared-component-settings'];
+
 /** Calls `edit` on each line outside fenced code blocks. */
 function outsideCode(markdown, edit) {
   let inFence = false;
@@ -39,7 +42,7 @@ function rewriteLinks(markdown, sourcePath) {
       const [path, hash] = target.split('#');
       const anchor = hash ? `#${hash}` : '';
       const resolved = posix.normalize(posix.join(posix.dirname(sourcePath), path));
-      const page = pageFor(resolved);
+      const page = resolved === 'README.md' && RULES_PAGE_ANCHORS.includes(hash) ? '/rules/' : pageFor(resolved);
       if (page) return `](${page}${anchor})`;
       const absolute = join(repo, resolved);
       if (!existsSync(absolute)) throw new Error(`${sourcePath} links to ${target}, which does not exist`);
