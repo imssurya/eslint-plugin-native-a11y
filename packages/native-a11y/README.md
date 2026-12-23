@@ -122,7 +122,7 @@ All rules are on by default.
 
 ## Contributing
 
-Rules are small, one file each. See [CONTRIBUTING.md](../../CONTRIBUTING.md#add-a-test-time-rule).
+Rules are small, one file each. The [roadmap](https://github.com/imssurya/eslint-plugin-native-a11y/issues/64) lists the open ones, and [CONTRIBUTING.md](../../CONTRIBUTING.md#add-a-test-time-rule) explains how to add one.
 
 ## License
 
