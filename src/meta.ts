@@ -2,7 +2,7 @@
 export const PACKAGE_NAME = 'eslint-plugin-native-a11y';
 
 /** The package version. Keep in sync with package.json (a test checks it). */
-export const PACKAGE_VERSION = '0.2.0';
+export const PACKAGE_VERSION = '0.3.0';
 
 /** The rule namespace used by the shipped configs: `native-a11y/<rule>`. */
 export const NAMESPACE = 'native-a11y';
