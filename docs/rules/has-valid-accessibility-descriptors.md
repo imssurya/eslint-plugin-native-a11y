@@ -50,6 +50,8 @@ You can also set `touchables` once in `settings['native-a11y']`; rule options ar
 'native-a11y/has-valid-accessibility-descriptors': ['error', { touchables: ['RuleButton'] }]
 ```
 
+`textInputs` (boolean, default `true`): whether to check `TextInput`. `recommended` and `strict` set it to `false`, because [text-input-has-label](text-input-has-label.md) checks inputs there with a clearer message. If you set options for this rule on top of one of those configs, they replace the config's, so add `textInputs: false` to yours, or use `settings` for `touchables`.
+
 ## Compared with eslint-plugin-react-native-a11y
 
 - `aria-label`, `aria-labelledby` and `accessibilityLabelledBy` now count as a label.

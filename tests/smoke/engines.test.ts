@@ -126,6 +126,9 @@ describe('the built plugin gives the same results in every engine', () => {
     expect(eslint10.filter((p) => p.endsWith(' has-valid-accessibility-actions'))).toHaveLength(1);
     // touch-target-size finds the StyleSheet through scope analysis and must skip the shadowed `styles`.
     expect(eslint10.filter((p) => p.endsWith(' touch-target-size'))).toHaveLength(1);
+    // One report for an unlabelled TextInput, from the rule that explains it.
+    const inputLine = code.split('\n').findIndex((line) => line.includes('<TextInput />')) + 1;
+    expect(eslint10.filter((p) => p.startsWith(`${inputLine}:`)).map((p) => p.split(' ')[1])).toEqual(['text-input-has-label']);
     // Components are recognised by their import: `Btn` and `RN.Pressable` are React Native's,
     // the TouchableOpacity from './TouchableOpacity' isn't.
     const lineOf = (text: string): number => code.split('\n').findIndex((line) => line.includes(text)) + 1;

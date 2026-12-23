@@ -129,6 +129,14 @@ export function numberOption(options: readonly unknown[], key: string, fallback:
   return typeof value === 'number' ? value : fallback;
 }
 
+/** Reads `options[0][key]` as a boolean, or returns the fallback. */
+export function booleanOption(options: readonly unknown[], key: string, fallback: boolean): boolean {
+  const first = options[0];
+  if (typeof first !== 'object' || first === null) return fallback;
+  const value: unknown = Reflect.get(first, key);
+  return typeof value === 'boolean' ? value : fallback;
+}
+
 /**
  * A JSON schema for an options object with the given properties.
  * Rules ported from eslint-plugin-react-native-a11y keep `allowUnknown: true`: the old
