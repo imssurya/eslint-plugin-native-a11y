@@ -126,6 +126,14 @@ describe('the built plugin gives the same results in every engine', () => {
     expect(eslint10.filter((p) => p.endsWith(' has-valid-accessibility-actions'))).toHaveLength(1);
     // touch-target-size finds the StyleSheet through scope analysis and must skip the shadowed `styles`.
     expect(eslint10.filter((p) => p.endsWith(' touch-target-size'))).toHaveLength(1);
+    // Components are recognised by their import: `Btn` and `RN.Pressable` are React Native's,
+    // the TouchableOpacity from './TouchableOpacity' isn't.
+    const lineOf = (text: string): number => code.split('\n').findIndex((line) => line.includes(text)) + 1;
+    const reportedAt = (text: string): string[] =>
+      eslint10.filter((p) => p.startsWith(`${lineOf(text)}:`)).map((p) => p.split(' ')[1] ?? '');
+    expect(reportedAt('<Btn ')).toEqual(['has-accessible-name']);
+    expect(reportedAt('<RN.Pressable ')).toEqual(['has-accessible-name']);
+    expect(reportedAt('<TouchableOpacity ')).toEqual([]);
     expect(sorted(await eslintFlat('eslint-v9'))).toEqual(eslint10);
     expect(sorted(await eslint8Legacy())).toEqual(eslint10);
     expect(sorted(oxlint())).toEqual(eslint10);

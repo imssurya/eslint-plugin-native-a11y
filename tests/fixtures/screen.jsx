@@ -1,4 +1,6 @@
-import { Image, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import * as RN from 'react-native';
+import { Image, Pressable, Pressable as Btn, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { TouchableOpacity } from './TouchableOpacity';
 
 export function Screen({ close, save, ids }) {
   return (
@@ -45,6 +47,9 @@ export function Screen({ close, save, ids }) {
       <Slider x={0} />
       <Pressable style={styles.close} onPress={close} accessibilityRole="button" accessibilityLabel="Close" />
       <Chip styles={styles} onPress={close} />
+      <TouchableOpacity title="Our own component" onPress={close} />
+      <Btn onPress={close} accessibilityRole="button"><CloseIcon /></Btn>
+      <RN.Pressable onPress={close} accessibilityRole="button"><CloseIcon /></RN.Pressable>
     </View>
   );
 }

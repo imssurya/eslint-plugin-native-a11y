@@ -10,7 +10,7 @@ A button without a name is read as just "button". This is the most common access
 
 A switch or slider needs a name even without an `onPress` handler. For example, use `<Switch accessibilityLabel="Notifications" value={enabled} onValueChange={setEnabled} />`.
 
-This applies to React Native's own `Switch` and `Slider` (from `react-native` or `@react-native-community/slider`). A component of your own with the same name, such as an animated `Slider` indicator, is left alone unless you list it in `touchables`.
+This applies to React Native's own `Switch` and `Slider` (from `react-native` or `@react-native-community/slider`). A component of your own with the same name, such as an animated `Slider` indicator or your design system's `Pressable`, is left alone unless you list it in `touchables`. See [Which components are checked](../../README.md#which-components-are-checked).
 
 The name can come from `accessibilityLabel`, `aria-label`, `aria-labelledby` / `accessibilityLabelledBy`, text inside the element, or a labelled child (an image with `alt` or `accessibilityLabel`).
 

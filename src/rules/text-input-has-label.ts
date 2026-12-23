@@ -1,7 +1,7 @@
+import { createComponentNames } from '../util/component-names';
 import { createRule, optionsSchema } from '../util/create-rule';
 import { isHiddenFromAssistiveTech } from '../util/hidden';
 import { elementName, getProp, hasSpreadProps } from '../util/jsx';
-import { createReactNativeImportTracker } from '../util/react-native-imports';
 import { attributeValue } from '../util/static-value';
 
 const LABEL_PROPS = ['accessibilityLabel', 'aria-label', 'aria-labelledby', 'accessibilityLabelledBy'];
@@ -36,14 +36,13 @@ export default createRule('text-input-has-label', {
     },
   },
   createOnce(context) {
-    const textInput = createReactNativeImportTracker('TextInput');
+    const components = createComponentNames(() => context.sourceCode.ast);
     return {
       before() {
-        textInput.reset();
+        components.reset();
       },
-      ImportDeclaration: textInput.visitImport,
       JSXOpeningElement(node) {
-        if (!textInput.matches(elementName(node))) return;
+        if (components.resolve(elementName(node)) !== 'TextInput') return;
         // A spread may carry the label; hidden inputs need none.
         if (hasSpreadProps(node.attributes) || isHiddenFromAssistiveTech(node.attributes)) return;
 

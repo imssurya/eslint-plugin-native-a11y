@@ -1,5 +1,7 @@
 import type { Rule } from 'eslint';
-import { createRule, optionsSchema, STRING_LIST_SCHEMA } from './create-rule';
+import type { ComponentNames } from './component-names';
+import { createComponentNames } from './component-names';
+import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListConfig } from './create-rule';
 import { attributeName, elementName, isJsxOpeningElement } from './jsx';
 import { attributeExpression, attributeValue, isDynamicReference } from './static-value';
 
@@ -11,12 +13,8 @@ export interface ValidPropRuleSpec {
     readonly prop: string;
     readonly values: readonly string[];
     readonly message: string;
-    /** Only check the prop on these elements (by name and the rule's options). */
-    readonly appliesTo?: (
-      elementName: string,
-      options: readonly unknown[],
-      settings: Rule.RuleContext['settings'],
-    ) => boolean;
+    /** Only check the prop on these elements. */
+    readonly appliesTo?: (elementName: string, touchables: readonly string[], components: ComponentNames) => boolean;
   }[];
   readonly deprecated?: boolean;
 }
@@ -46,7 +44,13 @@ export function createValidPropRule(spec: ValidPropRuleSpec): Rule.RuleModule {
       ...(spec.deprecated === true ? { deprecated: true } : {}),
     },
     createOnce(context) {
+      let touchables: string[] = [];
+      const components = createComponentNames(() => context.sourceCode.ast);
       return {
+        before() {
+          touchables = stringListConfig(context.options, context.settings, 'touchables');
+          components.reset();
+        },
         JSXAttribute(node) {
           const name = attributeName(node);
           const index = spec.props.findIndex((entry) => entry.prop === name);
@@ -56,7 +60,7 @@ export function createValidPropRule(spec: ValidPropRuleSpec): Rule.RuleModule {
           if (
             entry.appliesTo &&
             isJsxOpeningElement(parent) &&
-            !entry.appliesTo(elementName(parent), context.options, context.settings)
+            !entry.appliesTo(elementName(parent), touchables, components)
           ) {
             return;
           }

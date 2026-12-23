@@ -9,6 +9,10 @@ export const DEFAULT_TOUCHABLES: readonly string[] = [
   'Pressable',
 ];
 
+/**
+ * By name only. In a rule, use `createComponentNames` (component-names.ts), which also knows
+ * where the name was imported from.
+ */
 export function isTouchable(name: string, extraTouchables: readonly string[]): boolean {
   return DEFAULT_TOUCHABLES.includes(name) || extraTouchables.includes(name);
 }
@@ -209,15 +213,11 @@ export const DEFAULT_NAMELESS_COMPONENTS: readonly string[] = [
   'ActivityIndicator',
 ];
 
-/** Layout components whose children are checked in their place. */
-export const DEFAULT_CONTAINER_COMPONENTS: readonly string[] = [
-  'View',
-  'Animated.View',
-  'ImageBackground',
-  'SafeAreaView',
-  'LinearGradient',
-  'BlurView',
-];
+/** React Native's layout components, whose children are checked in their place. */
+export const LAYOUT_COMPONENTS: readonly string[] = ['View', 'Animated.View', 'ImageBackground', 'SafeAreaView'];
+
+/** The same, from packages. Several packages export each of these, so they go by name. */
+export const PACKAGE_CONTAINER_COMPONENTS: readonly string[] = ['LinearGradient', 'BlurView'];
 
 /** True for images, SVG and icons, including any component whose name ends in `Icon`. */
 export function isNamelessComponent(name: string, extra: readonly string[]): boolean {

@@ -1,5 +1,6 @@
 import type * as JSX from 'estree-jsx';
 import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListConfig } from '../util/create-rule';
+import { createComponentNames } from '../util/component-names';
 import { isTouchable } from '../util/components';
 import { elementName, getProp, isJsxElement } from '../util/jsx';
 import { looseBoolean } from '../util/static-value';
@@ -33,12 +34,16 @@ export default createRule('no-nested-touchables', {
   },
   createOnce(context) {
     let touchables: string[] = [];
+    const components = createComponentNames(() => context.sourceCode.ast);
+    // By name as well: a project's own `Button` or `Pressable` is still something to press,
+    // and it's just as unreachable in here.
     const isClickable = (opening: JSX.JSXOpeningElement): boolean => {
       const name = elementName(opening);
-      return isTouchable(name, touchables) || name === 'Button';
+      return [name, components.resolve(name) ?? name].some((n) => isTouchable(n, touchables) || n === 'Button');
     };
     return {
       before() {
+        components.reset();
         touchables = stringListConfig(context.options, context.settings, 'touchables');
       },
       JSXElement(node) {

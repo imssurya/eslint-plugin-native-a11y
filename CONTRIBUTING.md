@@ -36,10 +36,11 @@ Node.js 20 or later for development. The project uses npm.
 2. Create `src/rules/<rule-name>.ts`. Copy a small rule as a template, for example [no-test-id-as-label](src/rules/no-test-id-as-label.ts):
    - build it with `createRule(name, { meta, createOnce })` from `src/util/create-rule.ts`. `createOnce` is Oxlint's faster API: it runs once and its visitors are reused for every file, so read `context.options`, `context.settings` and `context.filename`, and reset any per-file state, in a `before()` visitor, never in the body of `createOnce` (ESLint gets a `create` that does the same). `createRule` still accepts a plain `create`, which is passed through unchanged, but new rules should use `createOnce`
    - read props with the helpers in `src/util/jsx.ts`
+   - find React Native's components with `createComponentNames` from `src/util/component-names.ts`, and call its `reset()` in `before()`. It knows that `Btn` is `Pressable` after `import { Pressable as Btn }`, and that a `Pressable` from the project's own files isn't React Native's
    - read values with `attributeValue` from `src/util/static-value.ts`, and **only report values that are `known`**: a variable, a call or a condition must never cause a report
    - use `messageId`s and plain-English messages that say what to do
 3. Register it in `src/rules/index.ts`. Add it to `strict` in `src/configs.ts`; add it to `recommended` only if it has close to no false positives.
-4. Add `tests/rules/<rule-name>.test.ts` with valid and invalid cases. Include the tricky ones: spread props, dynamic values, custom components and TSX (`tsxTester`).
+4. Add `tests/rules/<rule-name>.test.ts` with valid and invalid cases. Include the tricky ones: spread props, dynamic values, a component of the project's own with the same name, and TSX (`tsxTester`).
 5. Add `docs/rules/<rule-name>.md` (same sections as the other pages) and a row in the README's rules table.
 6. Run `npm run check`.
 
