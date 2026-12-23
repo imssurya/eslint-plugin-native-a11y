@@ -1,17 +1,27 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-23)
+
+Upgrading can report new problems: `recommended` gains `no-hint-repeats-label`, `strict` also gains `text-input-has-label` and `touch-target-size`, and `has-accessible-name` and `has-valid-accessibility-actions` check more.
 
 ### New
 
 - Shared settings: list your own components once in `settings['native-a11y']` (`touchables`, `textComponents`, `iconComponents`) instead of in every rule's options. Rule options are merged with them ([#22](https://github.com/imssurya/eslint-plugin-native-a11y/pull/22), thanks @monishak23).
 - New rule `no-hint-repeats-label`: an `accessibilityHint` that repeats the label makes screen readers say the same word twice and still not explain what the control does (WCAG 2.4.6). In `recommended` ([#26](https://github.com/imssurya/eslint-plugin-native-a11y/pull/26), thanks @DYYKARE).
 - New rule `text-input-has-label`: a `TextInput` needs a label, and a placeholder isn't one (WCAG 3.3.2, 4.1.2). In `strict` ([#25](https://github.com/imssurya/eslint-plugin-native-a11y/pull/25), thanks @DYYKARE).
-- New rule `touch-target-size`: a touchable whose `width` or `height` (inline or in a same-file `StyleSheet`) is below 24 needs a `hitSlop` that makes up the difference; the `minimumSize` option sets a stricter 44 or 48 (WCAG 2.5.8). In `strict` ([#10](https://github.com/imssurya/eslint-plugin-native-a11y/issues/10)).
+- New rule `touch-target-size`: a touchable whose `width` or `height` (inline or in a same-file `StyleSheet`) is below 24 needs a `hitSlop` that makes up the difference; the `minimumSize` option sets a stricter 44 or 48 (WCAG 2.5.8). In `strict` ([#47](https://github.com/imssurya/eslint-plugin-native-a11y/pull/47), thanks @ardaemirokutan).
+- `has-accessible-name` checks `Link` from `expo-router` and `@react-navigation/native` like a touchable, so an icon-only link is reported. With `asChild`, the child is checked instead ([#42](https://github.com/imssurya/eslint-plugin-native-a11y/pull/42), thanks @ardaemirokutan).
+- `has-valid-accessibility-actions` reports declared actions that no `case` handles, when `onAccessibilityAction` is an inline function with a `switch` on `event.nativeEvent.actionName` ([#45](https://github.com/imssurya/eslint-plugin-native-a11y/pull/45), thanks @DYYKARE).
+- `has-valid-accessibility-state` offers a suggestion to replace `"true"` and `"false"` strings with booleans ([#41](https://github.com/imssurya/eslint-plugin-native-a11y/pull/41), thanks @ryzetv7505).
 
 ### Changed
 
-- The rules use Oxlint's `createOnce` API, wrapped with `eslintCompatPlugin` from `@oxlint/plugins` (now a dependency), so Oxlint can set each rule up once instead of once per file. ESLint 8, 9 and 10 behave as before ([#12](https://github.com/imssurya/eslint-plugin-native-a11y/issues/12)).
+- The rules use Oxlint's `createOnce` API, wrapped with `eslintCompatPlugin` from `@oxlint/plugins` (now a dependency), so Oxlint can set each rule up once instead of once per file. ESLint 8, 9 and 10 behave as before ([#52](https://github.com/imssurya/eslint-plugin-native-a11y/pull/52), thanks @DYYKARE).
+
+### Fixed
+
+- `has-valid-accessibility-descriptors` only checks React Native's own `TextInput`: in a file with imports, one imported from `react-native`, renamed or not ([#35](https://github.com/imssurya/eslint-plugin-native-a11y/pull/35), thanks @md1qamar).
+- `has-valid-aria-props` accepts web-only `aria-*` props in `.web.js`, `.web.jsx`, `.web.ts` and `.web.tsx` files. Value types are still checked there ([#32](https://github.com/imssurya/eslint-plugin-native-a11y/pull/32), thanks @md1qamar).
 
 ## 0.2.0 (2026-12-06)
 

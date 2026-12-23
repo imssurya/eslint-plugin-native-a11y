@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-native-a11y",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Accessibility lint rules for React Native and Expo. A maintained, drop-in successor to eslint-plugin-react-native-a11y, for ESLint 8, 9 and 10 and Oxlint.",
   "keywords": [
     "eslint",

@@ -1,6 +1,6 @@
 {
   "name": "native-a11y",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "toBeAccessible(): accessibility checks for React Native component tests, on the rendered tree. Works with React Native Testing Library and react-test-renderer, in Jest and Vitest.",
   "keywords": [
     "react-native",
