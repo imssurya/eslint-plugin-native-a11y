@@ -70,7 +70,6 @@ export default createRule('has-valid-accessibility-value', {
         for (const entry of entries) {
           if (
             RANGE_KEYS.includes(entry.key) &&
-            isLiteral(entry) &&
             entry.value.known &&
             typeof entry.value.value === 'number'
           ) {
