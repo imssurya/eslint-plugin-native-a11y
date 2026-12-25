@@ -18,7 +18,10 @@ Incorrect:
 <Slider accessibilityValue="50%" />
 <Slider accessibilityValue={{ min: 0, max: 100 }} />
 <Slider accessibilityValue={{ text: 'Half', now: 50 }} />
+<Slider accessibilityValue={{ min: 0, max: 10, now: 20 }} />
 ```
+
+`now` outside `min`..`max` (or `min` above `max`) is reported when all of them are statically known numbers: `now: 20` with `max: 10` makes a screen reader announce the slider at 200%.
 
 Correct:
 
