@@ -59,6 +59,7 @@ const STRICT: RuleSet = {
   'has-valid-accessibility-ignores-invert-colors': 'error',
   'has-valid-accessibility-states': 'error',
   'has-valid-accessibility-traits': 'error',
+  'image-has-name': 'error',
   'no-disabled-font-scaling': 'error',
   'touch-target-size': 'error',
 };
