@@ -55,6 +55,7 @@ const RECOMMENDED: RuleSet = {
 const STRICT: RuleSet = {
   ...RECOMMENDED,
   'has-accessibility-props': 'error',
+  'has-autofill-props': 'error',
   'has-valid-accessibility-component-type': 'error',
   'has-valid-accessibility-ignores-invert-colors': 'error',
   'has-valid-accessibility-states': 'error',
