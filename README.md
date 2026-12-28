@@ -103,6 +103,7 @@ What behaves differently:
 | [no-hint-repeats-label](docs/rules/no-hint-repeats-label.md) | `accessibilityHint` doesn't repeat the label | 2.4.6 | ✅ 🆕 |
 | [text-input-has-label](docs/rules/text-input-has-label.md) | `TextInput` has a label, not just a placeholder | 3.3.2, 4.1.2 | ✅ 🆕 |
 | [touch-target-size](docs/rules/touch-target-size.md) | Touchables with a `width` or `height` below 24 have a `hitSlop` that makes up the difference | 2.5.8 | 🆕 |
+| [has-autofill-props](docs/rules/has-autofill-props.md) | Password inputs say what they are for, so they can be autofilled | 1.3.5 | 🆕 |
 | [has-valid-accessibility-language](docs/rules/has-valid-accessibility-language.md) | `accessibilityLanguage` is a well-formed BCP 47 language tag | 3.1.2 | ✅ 🆕 |
 | [has-valid-accessibility-descriptors](docs/rules/has-valid-accessibility-descriptors.md) | Touchables and `TextInput` have a role, label or actions | 4.1.2 | ✅ |
 | [has-valid-accessibility-role](docs/rules/has-valid-accessibility-role.md) | `accessibilityRole` and `role` values exist | 4.1.2 | ✅ |
