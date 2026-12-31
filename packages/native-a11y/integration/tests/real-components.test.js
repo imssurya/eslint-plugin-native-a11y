@@ -66,6 +66,8 @@ const cases = [
     <Pressable onPress={noop} role="checkbox" aria-checked={false}><Text>Pregnant only</Text></Pressable>,
     [],
   ],
+  ['a tab without selected state', <Pressable onPress={noop} role="tab"><Text>Orders</Text></Pressable>, ['tab-has-selected-state']],
+  ['a tab with selected state', <Pressable onPress={noop} role="tab" aria-selected={true}><Text>Orders</Text></Pressable>, []],
 ];
 
 function ListingCard() {

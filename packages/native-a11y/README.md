@@ -105,6 +105,7 @@ All rules are on by default.
 | [heading-has-name](docs/rules/heading-has-name.md) | Headings have text | 2.4.6 |
 | [switch-has-name](docs/rules/switch-has-name.md) | Switches have an accessible name | 4.1.2 |
 | [toggle-has-state](docs/rules/toggle-has-state.md) | Checkboxes, switches and radios say whether they're on | 4.1.2 |
+| [tab-has-selected-state](docs/rules/tab-has-selected-state.md) | Tabs say whether they're selected | 4.1.2 |
 | [adjustable-has-value](docs/rules/adjustable-has-value.md) | Sliders and progress bars say their value | 4.1.2 |
 | [no-nested-interactive](docs/rules/no-nested-interactive.md) | No controls inside an element read as one item | 2.1.1, 4.1.2 |
 | [touch-target-size](docs/rules/touch-target-size.md) | Targets are at least 24×24, counting `hitSlop` | 2.5.8 |

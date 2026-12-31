@@ -37,6 +37,13 @@ export function checkedState(element: HostElement): unknown {
   return element.props['aria-checked'] ?? fromState;
 }
 
+/** `accessibilityState.selected` or `aria-selected`, when it's set. */
+export function selectedState(element: HostElement): unknown {
+  const state: unknown = element.props.accessibilityState;
+  const fromState = typeof state === 'object' && state !== null ? Reflect.get(state, 'selected') : undefined;
+  return element.props['aria-selected'] ?? fromState;
+}
+
 /** True when the element exposes its current value: `accessibilityValue.now` or `.text`, or `aria-valuenow` / `aria-valuetext`. */
 export function hasValue(element: HostElement): boolean {
   const value: unknown = element.props.accessibilityValue;

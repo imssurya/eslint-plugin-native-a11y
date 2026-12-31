@@ -11,6 +11,7 @@ import switchHasName from './switch-has-name';
 import textContrast from './text-contrast';
 import textInputHasName from './text-input-has-name';
 import toggleHasState from './toggle-has-state';
+import tabHasSelectedState from './tab-has-selected-state';
 import touchTargetSize from './touch-target-size';
 
 /** Every rule, in the order their problems are reported. */
@@ -22,6 +23,7 @@ export const rules: readonly AuditRule[] = [
   headingHasName,
   switchHasName,
   toggleHasState,
+  tabHasSelectedState,
   adjustableHasValue,
   noNestedInteractive,
   touchTargetSize,
