@@ -89,6 +89,42 @@ function animatedComponent(init: JSX.Node | undefined): string | undefined {
   return argument === undefined ? undefined : writtenName(argument);
 }
 
+const STYLED_SOURCES: ReadonlySet<string> = new Set(['styled-components/native', '@emotion/native']);
+
+type StyledTarget =
+  | { readonly kind: 'wrapped'; readonly name: string }
+  | { readonly kind: 'native'; readonly name: string };
+
+/**
+ * The component wrapped by `styled(Component)`... or `styled.Component`..., when `styled`
+ * comes from `styled-components/native` or `@emotion/native`. `.attrs(...)` and
+ * `.withConfig(...)` chains are left unresolved because they may supply a label or role.
+ */
+function styledComponent(
+  init: JSX.Node | undefined,
+  isStyledImport: (name: string) => boolean,
+): StyledTarget | undefined {
+  const outer = init === undefined ? undefined : unwrap(init);
+  if (outer === undefined) return undefined;
+  let targetNode: JSX.Node;
+  if (outer.type === 'TaggedTemplateExpression') targetNode = outer.tag;
+  else if (outer.type === 'CallExpression') targetNode = outer.callee;
+  else return undefined;
+
+  const target = unwrap(targetNode);
+  if (target.type === 'CallExpression') {
+    if (target.callee.type !== 'Identifier' || !isStyledImport(target.callee.name)) return undefined;
+    const [argument] = target.arguments;
+    const name = argument === undefined ? undefined : writtenName(argument);
+    return name === undefined ? undefined : { kind: 'wrapped', name };
+  }
+  if (target.type === 'MemberExpression' && !target.computed && target.property.type === 'Identifier') {
+    if (target.object.type !== 'Identifier' || !isStyledImport(target.object.name)) return undefined;
+    return { kind: 'native', name: target.property.name };
+  }
+  return undefined;
+}
+
 /** Tells React Native's own components from a project's, by where each name comes from. */
 export interface ComponentNames {
   /** Forgets the previous file. Call it in `before()`. */
@@ -120,6 +156,11 @@ export function createComponentNames(getProgram: () => JSX.Program): ComponentNa
   let bindings: Map<string, Binding> | undefined;
   const lookUp = (name: string): Binding | undefined => (bindings ??= topLevelBindings(getProgram())).get(name);
 
+  const isStyledImport = (name: string): boolean => {
+    const binding = lookUp(name);
+    return binding?.kind === 'named' && binding.imported === 'default' && STYLED_SOURCES.has(binding.source);
+  };
+
   /** `seen` stops at names that refer to each other. */
   const resolveName = (name: string, seen: readonly string[]): string | undefined => {
     const dot = name.indexOf('.');
@@ -128,8 +169,12 @@ export function createComponentNames(getProgram: () => JSX.Program): ComponentNa
     const binding = lookUp(head);
     if (binding === undefined) return name;
     if (binding.kind === 'local') {
-      const wrapped = rest === '' && !seen.includes(head) ? animatedComponent(binding.init) : undefined;
-      return wrapped === undefined ? undefined : resolveName(wrapped, [...seen, head]);
+      if (rest !== '' || seen.includes(head)) return undefined;
+      const wrapped = animatedComponent(binding.init);
+      if (wrapped !== undefined) return resolveName(wrapped, [...seen, head]);
+      const styled = styledComponent(binding.init, isStyledImport);
+      if (styled === undefined) return undefined;
+      return styled.kind === 'native' ? styled.name : resolveName(styled.name, [...seen, head]);
     }
     const defaultExport = NATIVE_SOURCES.get(binding.source);
     if (defaultExport === undefined) return undefined;
