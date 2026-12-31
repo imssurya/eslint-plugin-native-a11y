@@ -38,6 +38,15 @@ describe('createComponentNames', () => {
     // a wrapped component is still the component
     ["import { Animated, Pressable } from 'react-native'; const Btn = Animated.createAnimatedComponent(Pressable);", 'Btn', 'Pressable'],
     ["import { Pressable as P } from 'react-native'; export const Btn = createAnimatedComponent(P);", 'Btn', 'Pressable'],
+    // styled-components/native and @emotion/native
+    ["import styled from 'styled-components/native'; import { Pressable } from 'react-native'; const Btn = styled(Pressable)`padding: 12px;`;", 'Btn', 'Pressable'],
+    ["import styled from '@emotion/native'; import { Pressable } from 'react-native'; const Btn = styled(Pressable)({ padding: 12 });", 'Btn', 'Pressable'],
+    ["import s from 'styled-components/native'; const Btn = s.Pressable`padding: 12px;`;", 'Btn', 'Pressable'],
+    ["import s from '@emotion/native'; const Btn = s.Pressable({ padding: 12 });", 'Btn', 'Pressable'],
+    ["import styled from 'styled-components/native'; import { Pressable as P } from 'react-native'; const Btn = styled(P)`padding: 12px;`;", 'Btn', 'Pressable'],
+    ["import styled from 'styled-components/native'; import * as RN from 'react-native'; const Btn = styled(RN.Pressable)`padding: 12px;`;", 'Btn', 'Pressable'],
+    ["import styled from '@emotion/native'; import { Animated, Pressable } from 'react-native'; const Anim = Animated.createAnimatedComponent(Pressable); const Btn = styled(Anim)`padding: 12px;`;", 'Btn', 'Pressable'],
+    ["import styled from 'styled-components/native'; import { Pressable } from './Pressable'; const Btn = styled.Pressable`padding: 12px;`;", 'Btn', 'Pressable'],
     // names the file says nothing about go by name
     ['', 'Pressable', 'Pressable'],
     ["import { View } from 'react-native';", 'Pressable', 'Pressable'],
@@ -57,6 +66,13 @@ describe('createComponentNames', () => {
     ["import * as UI from './ui';", 'UI.Pressable'],
     ["import { Pressable } from './Pressable'; const Btn = Animated.createAnimatedComponent(Pressable);", 'Btn'],
     ["import { Pressable } from 'react-native'; const Btn = withLabel(Pressable);", 'Btn'],
+    // styled-components/native & @emotion/native exclusions
+    ["import styled from 'styled-components/native'; import { Pressable } from './Pressable'; const Btn = styled(Pressable)`padding: 12px;`;", 'Btn'],
+    ["import styled from 'styled-components/native'; import { Pressable } from 'react-native'; const Btn = styled(Pressable).attrs({ accessibilityLabel: 'Close' })`padding: 12px;`;", 'Btn'],
+    ["import styled from '@emotion/native'; import { Pressable } from 'react-native'; const Btn = styled(Pressable).withConfig({ displayName: 'Btn' })`padding: 12px;`;", 'Btn'],
+    ["import styled from 'styled-components'; import { Pressable } from 'react-native'; const Btn = styled(Pressable)`padding: 12px;`;", 'Btn'],
+    ["import styled from './styled'; import { Pressable } from 'react-native'; const Btn = styled(Pressable)`padding: 12px;`;", 'Btn'],
+    ["import { Pressable } from 'react-native'; const Btn = styled(Pressable)`padding: 12px;`;", 'Btn'],
     // must not loop
     ['const A = createAnimatedComponent(B); const B = createAnimatedComponent(A);', 'A'],
   ])('%s <%s> is the project’s own', (code, name) => {
@@ -91,6 +107,8 @@ jsxTester.run('has-accessible-name: component origin', hasAccessibleName, {
     { code: "import Animated from 'react-native-reanimated';\nimport { Pressable } from 'react-native';\nconst Btn = Animated.createAnimatedComponent(Pressable);\nconst a = <Btn onPress={close}><CloseIcon /></Btn>;", errors: [{ messageId: 'missingName' }] },
     { code: "import { Pressable } from 'react-native-gesture-handler';\nconst a = <Pressable onPress={close}><CloseIcon /></Pressable>;", errors: [{ messageId: 'missingName' }] },
     { code: "import { LinearGradient } from 'expo-linear-gradient';\nimport { Pressable } from 'react-native';\nconst a = <Pressable onPress={close}><LinearGradient><CloseIcon /></LinearGradient></Pressable>;", errors: [{ messageId: 'missingName' }] },
+    { code: "import styled from 'styled-components/native';\nimport { Pressable } from 'react-native';\nconst CloseButton = styled(Pressable)`padding: 12px;`;\nconst a = <CloseButton onPress={close}><CloseIcon /></CloseButton>;", errors: [{ messageId: 'missingName', data: { element: 'CloseButton' } }] },
+    { code: "import styled from '@emotion/native';\nconst CloseButton = styled.Pressable({ padding: 12 });\nconst a = <CloseButton onPress={close}><CloseIcon /></CloseButton>;", errors: [{ messageId: 'missingName', data: { element: 'CloseButton' } }] },
   ],
 });
 
@@ -100,6 +118,14 @@ tsxTester.run('has-accessible-name: component origin in TSX', hasAccessibleName,
     {
       code: "import { Animated, Pressable, type PressableProps } from 'react-native';\nconst Btn = Animated.createAnimatedComponent(Pressable) as React.FC<PressableProps>;\nconst a = <Btn onPress={close}><CloseIcon /></Btn>;",
       errors: [{ messageId: 'missingName' }],
+    },
+    {
+      code: "import styled from 'styled-components/native';\nimport { Pressable } from 'react-native';\nconst CloseButton = styled(Pressable)<{ active?: boolean }>`padding: 12px;`;\nconst a = <CloseButton onPress={close}><CloseIcon /></CloseButton>;",
+      errors: [{ messageId: 'missingName', data: { element: 'CloseButton' } }],
+    },
+    {
+      code: "import styled from '@emotion/native';\nconst CloseButton = styled.Pressable<{ active?: boolean }>({ padding: 12 });\nconst a = <CloseButton onPress={close}><CloseIcon /></CloseButton>;",
+      errors: [{ messageId: 'missingName', data: { element: 'CloseButton' } }],
     },
   ],
 });
