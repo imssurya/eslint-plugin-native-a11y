@@ -18,7 +18,7 @@ The name can come from `accessibilityLabel`, `aria-label`, `aria-labelledby` / `
 
 An interactive `role` counts on React Native's own components and on your `touchables`. A custom component with a role, such as `<FilterChip role="checkbox" label="…" />`, is assumed to name itself from its own props.
 
-The rule only reports what it can be sure of. Text from a variable, a function call or a component it doesn't know is assumed to give a name. It reports when the only content is images, icons, SVG or empty layout views.
+The rule only reports what it can be sure of. Text from a variable, a function call or a component it doesn't know is assumed to give a name. It reports when the only content is images, icons, SVG or empty layout views. Text that consists only of icon characters (`×`, `✕`, `✖`, `☰`, `⋮`, `⋯`, `‹`, `›`, `←`, `→`) is not a name either: an interactive element whose only known text is icon characters (for example, a `<Text>×</Text>` inside a `Pressable`) is reported, because screen readers announce it without saying what it does. This applies only when the element also contains no unknown icon or other content; such content is assumed to provide a name.
 
 Elements screen readers skip are not reported: `accessible={false}`, `role="none"`, `aria-hidden={true}`, or `accessibilityElementsHidden` (iOS) together with `importantForAccessibility="no-hide-descendants"` (Android). Hiding a control on one platform only is reported, because the other screen reader still finds it unnamed. Elements with spread props are skipped too.
 

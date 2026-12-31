@@ -11,6 +11,11 @@ const missing = (element: string): { messageId: string; data: { element: string 
   data: { element },
 });
 
+const missingIcon = (element: string): { messageId: string; data: { element: string } } => ({
+  messageId: 'missingIconName',
+  data: { element },
+});
+
 jsxTester.run('has-accessible-name', rule, {
   valid: [
     // A router Link is named like any touchable: by text, a label, or its child with asChild.
@@ -78,6 +83,13 @@ jsxTester.run('has-accessible-name', rule, {
       options: [{ textComponents: ['OptionTypography'] }],
       settings: { 'native-a11y': { textComponents: ['SettingsTypography'] } },
     },
+    // Icon-only text is not a name: a label or non-icon text is required.
+    '<Pressable onPress={close} accessibilityLabel="Close"><Text>×</Text></Pressable>',
+    '<Pressable onPress={next}><Text>Next →</Text></Pressable>',
+    '<Pressable onPress={add}><Text>{icon}</Text></Pressable>',
+    '<Pressable onPress={add}><Text>+</Text></Pressable>',
+    '<Pressable onPress={add}><Text>{"+"}</Text></Pressable>',
+    '<Pressable onPress={close}><Text>×</Text><CloseIcon /></Pressable>',
   ],
   invalid: [
     {
@@ -159,6 +171,15 @@ jsxTester.run('has-accessible-name', rule, {
       settings: { 'native-a11y': { iconComponents: ['SettingsGlyph'] } },
       errors: [missing('Pressable')],
     },
+    // Icon-only text: a name is missing even though the text is non-empty.
+    { code: '<Pressable onPress={close}><Text>×</Text></Pressable>', errors: [missingIcon('Pressable')] },
+    { code: '<Pressable onPress={close}><Text>←</Text></Pressable>', errors: [missingIcon('Pressable')] },
+    { code: '<Pressable onPress={close}><Text>{"×"}</Text></Pressable>', errors: [missingIcon('Pressable')] },
+    { code: '<Pressable onPress={close}><Text>× ✕</Text></Pressable>', errors: [missingIcon('Pressable')] },
+    { code: '<Pressable onPress={close}>×</Pressable>', errors: [missingIcon('Pressable')] },
+    { code: '<Pressable onPress={close}><Text><Text>×</Text></Text></Pressable>', errors: [missingIcon('Pressable')] },
+    { code: '<Pressable onPress={close}><View><Text>×</Text></View></Pressable>', errors: [missingIcon('Pressable')] },
+    { code: '<Pressable onPress={close}><Text>✖️</Text></Pressable>', errors: [missingIcon('Pressable')] },
   ],
 });
 

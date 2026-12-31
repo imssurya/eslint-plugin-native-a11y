@@ -78,6 +78,76 @@ function mayProvideName(children: readonly JsxChild[], options: NameOptions): bo
   });
 }
 
+/** Characters used as icons in text. Anything else (`+`, emoji, letters) is read by name. */
+const ICON_CHARS = new Set(['×', '✕', '✖', '☰', '⋮', '⋯', '‹', '›', '←', '→']);
+
+/**
+ * The text content of the children, or `undefined` when any part is unknown.
+ * Text components and layout views are unwrapped; anything else (an icon,
+ * an image, a labelled child, a variable, a call, an unknown component)
+ * is not text and is not known.
+ */
+function collect(children: readonly JsxChild[], options: NameOptions): string | undefined {
+  const parts: string[] = [];
+  for (const child of children) {
+    switch (child.type) {
+      case 'JSXText': {
+        const value = child.value.trim();
+        if (value !== '') parts.push(value);
+        break;
+      }
+      case 'JSXExpressionContainer': {
+        if (child.expression === undefined) return undefined;
+        if (child.expression.type === 'JSXEmptyExpression') continue;
+        const inner = unwrap(child.expression);
+        if (inner.type === 'Literal' && typeof inner.value === 'string') {
+          const value = inner.value.trim();
+          if (value !== '') parts.push(value);
+        } else {
+          return undefined;
+        }
+        break;
+      }
+      case 'JSXFragment': {
+        const inner = collect(child.children, options);
+        if (inner === undefined) return undefined;
+        parts.push(inner);
+        break;
+      }
+      case 'JSXElement': {
+        const name = elementName(child.openingElement);
+        const { attributes } = child.openingElement;
+        if (hasLabel(attributes) || hasSpreadProps(attributes)) return undefined;
+        if (options.components.isTextComponent(name, options.textComponents)) {
+          const inner = collect(child.children, options);
+          if (inner === undefined) return undefined;
+          parts.push(inner);
+        } else if (options.components.isContainer(name)) {
+          const inner = collect(child.children, options);
+          if (inner === undefined) return undefined;
+          parts.push(inner);
+        } else {
+          // Icon, image or unknown component: not text, and not known to carry a name.
+          return undefined;
+        }
+        break;
+      }
+      default:
+        return undefined;
+    }
+  }
+  return parts.join(' ');
+}
+
+function isIconOnly(text: string): boolean {
+  const trimmed = text.replace(/\uFE0F/g, '').trim();
+  if (trimmed.length === 0) return false;
+  for (const ch of trimmed) {
+    if (!ICON_CHARS.has(ch) && !/\s/.test(ch)) return false;
+  }
+  return true;
+}
+
 function isHidden(attributes: readonly JsxAttributeItem[]): boolean {
   return looseBoolean(getProp(attributes, 'accessible')) === false || isHiddenFromAssistiveTech(attributes);
 }
@@ -102,6 +172,8 @@ export default createRule('has-accessible-name', {
         '<{{element}}> has no accessible name, so screen readers announce it without saying what it does. Add accessibilityLabel or aria-label, or text inside it.',
       missingControlName:
         '<{{element}}> has no accessible name, so screen readers announce it without saying what it controls. Add accessibilityLabel or aria-label.',
+      missingIconName:
+        '<{{element}}> has no accessible name: its text is only an icon character, so screen readers announce it without saying what it does. Add accessibilityLabel or aria-label.',
     },
   },
   createOnce(context) {
@@ -136,6 +208,15 @@ export default createRule('has-accessible-name', {
           (role !== undefined && INTERACTIVE_ROLES.includes(role) && components.isHostComponent(name, touchables));
         if (!isInteractive) return;
         if (hasSpreadProps(attributes) || isHidden(attributes) || hasLabel(attributes)) return;
+        const text = collect(node.children, options);
+        if (text !== undefined && isIconOnly(text)) {
+          context.report({
+            node: opening,
+            messageId: 'missingIconName',
+            data: { element: name },
+          });
+          return;
+        }
         if (mayProvideName(node.children, options)) return;
         context.report({
           node: opening,
